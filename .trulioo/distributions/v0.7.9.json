@@ -1,0 +1,11 @@
+{
+  "schema": "com.trulioo.plugin-distribution-ledger/v1",
+  "version": "0.7.9",
+  "tag": "v0.7.9",
+  "source_commit": "34af10964842bc8fdf71f3db9b9c5887f0024028",
+  "source_plugin_tree": "63ba62709fb0e77e736242ef9e03fce71a3516c3",
+  "managed_tree_sha256": "sha256:74a063107ba5b74b998b55b28202a6390d0fb2b12415bfa6b5f66a7382bc68ea",
+  "tag_object_sha": "9fa9c6a4eb8059cffe80d4f77c020648ce4ddbf1",
+  "tag_commit_sha": "a742f8ac3081af4bc09366679f52a08be1472b8e",
+  "publication_scope": "github-only"
+}
