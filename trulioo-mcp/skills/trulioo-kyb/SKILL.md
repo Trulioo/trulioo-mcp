@@ -5,6 +5,8 @@ description: "Run KYB search, verification, reporting, and approved post-KYB fol
 
 # trulioo-kyb
 
+Follow `trulioo-onboarding` first.
+
 ## Purpose
 
 Verify businesses and their ownership with Trulioo's business registry data:

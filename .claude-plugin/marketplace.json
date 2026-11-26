@@ -6,8 +6,8 @@
     "email": "mcp@trulioo.com",
     "url": "https://mcp.trulioo.com/developer/"
   },
-  "description": "Trulioo business and agent verification for AI agents - hosted MCP tools, product skills, and guided due-diligence workflows.",
-  "version": "0.7.6",
+  "description": "Trulioo business verification, beneficial ownership, and business research for AI agents - hosted MCP tools, product skills, and guided due-diligence workflows.",
+  "version": "0.7.9",
   "plugins": [
     {
       "name": "trulioo-mcp",
@@ -15,17 +15,15 @@
         "source": "git-subdir",
         "url": "https://github.com/Trulioo/trulioo-mcp.git",
         "path": "trulioo-mcp",
-        "ref": "v0.7.6"
+        "ref": "v0.7.9"
       },
-      "version": "0.7.6",
-      "description": "Verify businesses and their beneficial ownership (KYB), and resolve, verify, and issue agent identities and scoped spend mandates (KYA), over Trulioo's hosted MCP server. Bundles the product skills, a guided due-diligence command, and a verification-orchestration agent.",
+      "version": "0.7.9",
+      "description": "Search for and verify businesses, map beneficial ownership, and research business insights over Trulioo's hosted MCP server. Capabilities and package coverage come from the connected session.",
       "category": "verification",
       "keywords": [
         "kyb",
-        "kya",
         "business-verification",
         "beneficial-ownership",
-        "agent-identity",
         "identity",
         "verification",
         "compliance",

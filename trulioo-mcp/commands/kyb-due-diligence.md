@@ -6,6 +6,7 @@ argument-hint: "[business_name] [country_code]"
 Execute the KYB due-diligence workflow with the `trulioo` MCP server. Business name
 and country code are optional arguments (default country `US`): `$ARGUMENTS`.
 
+Follow `trulioo-onboarding` to discover capabilities and inspect schemas first.
 `trulioo_capabilities` lists what this session can run. `kyb_search` and `kyb_verify`
 are resident; reach a deferred tool (`kyb_get_partial_result`, `kyb_get_report`,
 `kyb_run_follow_up`) with `trulioo_find_tools`, then call it through
@@ -39,6 +40,6 @@ are resident; reach a deferred tool (`kyb_get_partial_result`, `kyb_get_report`,
    is false), AML result. Route any AML hit to human review.
 
 State the session's mode, read from `trulioo_health`'s `mode` and each result's
-`test_mode.data` marker (`synthetic` vs real). Never call a run a demo without
+provenance where provided (`test_mode.data` may be absent on orientation results). Never describe a run as a demo without
 having read one of those. If a server answers `reviewed_action_required`, it
 predates this contract: stop and tell the user.

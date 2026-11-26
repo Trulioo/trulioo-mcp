@@ -122,6 +122,12 @@ function attestedFiles(includeProjections = true) {
       if (statSync(md).isFile()) files.push(rel(md));
     }
   }
+  const assets = join(PLUGIN, "assets");
+  if (existsSync(assets)) {
+    for (const name of readdirSync(assets).sort()) {
+      if (statSync(join(assets, name)).isFile()) files.push(`assets/${name}`);
+    }
+  }
   if (includeProjections) {
     for (const projection of INSTALLABLE_PROJECTIONS) {
       const path = join(PLUGIN, projection);

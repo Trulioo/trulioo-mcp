@@ -1,7 +1,7 @@
 # Trulioo - portable, KYA-signed Agent Plugin
 
-Give an AI agent two things it cannot get from a language model: **whether a
-business is real**, and **whether another agent is who it claims to be**.
+Give an AI agent business verification, ownership and research evidence from
+Trulioo, with the source, coverage and limitations returned by each check.
 
 This repository is the public, installable distribution of **Trulioo** - a portable
 [Agent Plugins](https://agent-plugins.org) 1.0.0 bundle that connects Claude Code,
@@ -11,8 +11,12 @@ that tell a model how to read the results correctly.
 
 - **KYB** - business search, verification, beneficial ownership, reporting, and
   change monitoring across global registry data.
-- **KYA** - resolve and verify agent credentials and scoped spend mandates, and
-  issue, roll, or revoke identities for agents you operate.
+- **Web Insights** - business website and reputation evidence when the selected
+  account and package support it.
+- **Horizon** - deeper business research when the connected session advertises it.
+
+Agent identity, credentials and spend mandates belong to the separate native
+Agent/KYA plugin. This standard plugin provides the business verification flow.
 
 Your session may advertise more than that - person verification, sanctions and PEP
 screening, document verification, age assurance. Those are off by default or ride an
@@ -33,7 +37,7 @@ resident set are found with `trulioo_find_tools` and called through
 **OpenAI Codex:**
 
 ```
-codex plugin marketplace add Trulioo/trulioo-mcp --ref v0.7.6
+codex plugin marketplace add Trulioo/trulioo-mcp --ref v0.7.9
 ```
 
 Then open Codex's plugin browser, select **Trulioo** from the added marketplace,
@@ -49,24 +53,17 @@ connector means two OAuth grants and duplicate tools.
 **ChatGPT** - add the hosted MCP server as a remote connector by URL:
 `https://mcp.trulioo.com/mcp`.
 
-For a local ChatGPT plugin test, register the endpoint in ChatGPT developer mode,
-copy its `plugin_asdk_app...` technical ID, then create a workspace-local binding:
-
-```sh
-cp trulioo-mcp/.app.json.example trulioo-mcp/.app.json
-# Replace the placeholder with the workspace's plugin_asdk_app... technical ID.
-node check-chatgpt-app-binding.mjs trulioo-mcp/.app.json
-```
-
-Never commit the realized `.app.json`. The distributed file remains empty because
-the connection ID belongs to the installing ChatGPT workspace, not the publisher.
+Workspace administrators control installation policy, permitted actions and account
+access independently. Import the marketplace for packaged skills and workflows;
+a direct MCP connection supplies tools. ChatGPT imports with bundled MCP
+configuration are Desktop-only. Complete OAuth and check health before use.
 
 Every client connects to the same hosted endpoint. Complete Trulioo's OAuth 2.1
 flow (authorization code + PKCE) and choose **Sandbox** to try synthetic results
 without Trulioo API credentials. Live verification requires your own credentials
 or an authorized staff sign-in. Sessions last 30 days, extended by activity, up to 90
-days. No token or client secret is stored in this package. The agent, not the
-server, confirms billed actions with you before it calls them.
+days. No token or client secret is stored in this package. The agent requests confirmation before billed actions; server scopes, entitlements
+and quotas enforce authority independently. Chat confirmation is not a spending cap.
 
 For direct anonymous MCP testing, use `https://mcp.trulioo.com/mock/mcp` with
 authentication set to None. Its feature set is limited; check `trulioo_health`
@@ -98,8 +95,8 @@ MCP access token for `/mcp`.
 |---|---|---|---|
 | Claude Code | Yes | Yes | Not claimed by this projection |
 | Claude Desktop (Cowork) | Yes | Yes | Not claimed |
-| Claude Desktop (chat, URL connector) | Yes | No | Not enabled on the hosted server |
-| ChatGPT | Yes | No Claude-specific assets | Yes, through the registered `.app.json` connection |
+| Claude Desktop (chat, URL connector) | Yes | No | Verify session and client support |
+| ChatGPT | Yes | Skills through the appropriate plugin route; Claude assets require host validation | Verify session and actual rendering |
 | Claude API MCP connector | Tools only | No | No |
 
 Desktop chat loads only the MCP tools; Cowork installs the full plugin. The Claude
@@ -110,13 +107,13 @@ Apps UI.
 
 Ask the agent to read its own contract before anything else:
 
-> Call `trulioo_health`, then `trulioo_capabilities`, and tell me what this session
-> can do.
+> Call `trulioo_health`; discover `trulioo_capabilities` with `trulioo_find_tools`,
+> read its schema, and invoke it if deferred. Tell me what this session can do.
 
 `trulioo_health` reports the session's **mode** - `sandbox`, `test`, or `live`. The
 mode is bound to the credential you authenticated with, not to the URL, so read it
 rather than assuming it: a `live` session verifies real businesses against real
-data. Every tool result also carries a `test_mode` marker so an agent can tell a
+data. Inspect result `test_mode` and provenance, where returned, so an agent can distinguish a
 synthetic result from a real one inline.
 
 Then try the bundled command:
@@ -162,9 +159,6 @@ produce a confidently wrong answer, and the skills exist to head them off.
 |---|---|
 | `trulioo-onboarding` | Read the session's contract first: health, capabilities, packages, country context |
 | `trulioo-kyb` | Business search, verification, beneficial ownership, reporting, monitoring |
-| `trulioo-kya` | Resolve and verify agent credentials and spend mandates; issue and roll your own |
-| `trulioo-agent-assurance` | Request and interpret multi-collector software assurance for an agent |
-| `trulioo-agent-readiness` | Measure what an agent publishes, starting from an account-owned Digital Agent Profile; the server derives its bound host |
 
 Plus one slash command, `/trulioo-mcp:kyb-due-diligence`, and the
 `identity-orchestrator` agent, which picks the tools the session advertises and

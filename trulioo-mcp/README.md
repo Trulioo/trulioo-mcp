@@ -1,10 +1,38 @@
 # Trulioo - portable, KYA-signed Agent Plugin
 
+TL;DR: This plugin gives supported clients Trulioo MCP tools and packaged
+verification/agent-identity guidance. Install one client route, complete OAuth
+and discover the actual session capabilities before use. It contains no service
+credentials; a plugin or valid signature does not grant account permissions or
+prove a verification decision.
+
 Business verification and agent identity for AI agents. This package connects
 Claude Code, ChatGPT, Codex, and Claude Desktop to Trulioo's hosted MCP server at
 `https://mcp.trulioo.com/mcp`. No token or client secret is stored in the package:
 each user authenticates to Trulioo when they connect, over OAuth 2.1 authorization
-code with PKCE. Sessions last 30 days, extended by activity, up to 90 days.
+code with PKCE. The documented session policy is 30 days extended by activity,
+up to 90 days; current account/client policy and the observed session still apply.
+
+## First successful connection
+
+You need a supported client, permission to add its connector/plugin and an
+authorized Trulioo account. Select one installation route below, sign in and
+call `trulioo_health`, then `trulioo_capabilities`. Good setup reports the actual
+mode and available tool families rather than an empty catalog or assumed Live
+access. Discovery is setup evidence, not a completed business verification.
+
+For a source checkout, use Node 18 or newer from the directory containing
+`plugin.json` to inspect the portable verifier without fetching keys or contacting
+the MCP service:
+
+```sh
+node --check ../attest-plugin.mjs
+```
+
+It exits zero with no output on valid syntax. This package has no local backend
+server or npm install step. The issuer-resolving verification below is a separate
+network read, not performed by the syntax check. Connecting to hosted MCP and
+performing consequential/billed actions need their own account authority.
 
 ## Install
 
@@ -32,18 +60,10 @@ connector gives two OAuth grants and duplicate tools.
 Add `https://mcp.trulioo.com/mcp` as a remote MCP connector and connect it; the
 client opens the Trulioo OAuth flow in a browser.
 
-For a local ChatGPT plugin test, first register that endpoint in ChatGPT developer
-mode and copy the technical ID, which starts with `plugin_asdk_app`. Make a
-workspace-local copy of the package, copy `.app.json.example` to `.app.json`,
-replace the placeholder, then validate the binding from the mirror repository root:
-
-```sh
-node check-chatgpt-app-binding.mjs trulioo-mcp/.app.json
-```
-
-The committed `.app.json` stays `{"apps":{}}`. A connection ID belongs to one
-ChatGPT workspace and must never be committed or treated as publisher-signed
-package identity.
+Workspace administrators control installation policy, permitted actions and account
+access independently. Import the marketplace for packaged skills and workflows;
+a direct MCP connection supplies tools. ChatGPT imports with bundled MCP
+configuration are Desktop-only. Complete OAuth and check health before use.
 
 ## Client support
 
@@ -51,8 +71,8 @@ package identity.
 |---|---|---|---|
 | Claude Code | Yes | Yes | Not claimed by this projection |
 | Claude Desktop (Cowork) | Yes | Yes | Not claimed |
-| Claude Desktop (chat, URL connector) | Yes | No | Not enabled on the hosted server |
-| ChatGPT | Yes | No Claude-specific assets | Yes, through the registered `.app.json` connection |
+| Claude Desktop (chat, URL connector) | Yes | No | Verify session and client support |
+| ChatGPT | Yes | Skills through the appropriate plugin route; Claude assets require host validation | Verify session and actual rendering |
 | Claude API MCP connector | Tools only | No | No |
 
 Desktop chat loads only the MCP tools; Cowork installs the full plugin. The Claude
@@ -70,6 +90,10 @@ found with `trulioo_find_tools` and called through `trulioo_invoke_tool`.
 
 Billed actions are confirmed by the agent, not the server: the skills tell the model
 to state what it will submit and get your agreement before a billed call.
+That instruction is not a server-enforced spending cap or an account grant.
+Inspect the advertised effects, confirm the intended subject/action and retain
+the service's actual authorization requirements. No single verification or
+screening signal is a final adverse decision.
 
 **Skills** - each one encodes the field structures, quirks, and result
 interpretation for its domain, so an agent does not have to rediscover them:
@@ -78,9 +102,6 @@ interpretation for its domain, so an agent does not have to rediscover them:
 |---|---|
 | `trulioo-onboarding` | Read the session's contract before the first call: health, capabilities, packages, country context |
 | `trulioo-kyb` | Business search, verification, beneficial ownership, reporting, monitoring |
-| `trulioo-kya` | Resolve and verify agent credentials and spend mandates; issue and roll your own |
-| `trulioo-agent-assurance` | Request and interpret multi-collector software assurance for an agent |
-| `trulioo-agent-readiness` | Measure what an agent publishes, starting from an account-owned Digital Agent Profile; the server derives its bound host |
 
 **Slash command** - `/trulioo-mcp:kyb-due-diligence`, the guided business
 due-diligence sequence end to end.
@@ -88,17 +109,16 @@ due-diligence sequence end to end.
 **Agent `identity-orchestrator`** - picks the tools the session actually advertises
 and chains them, without turning any single signal into a decision.
 
-The assurance skill discovers its contract at runtime. It carries no scanner
-binary, vendor policy, credential, score translation, or hidden threshold; when the
-operation it needs is not advertised it reports the route as unavailable rather
-than improvising.
+The standard Trulioo MCP package installs onboarding and KYB skills. KYA tools remain
+available when the connected session advertises them; use that session's schemas
+and authorization requirements.
 
 ## One portable bundle (Agent Plugins 1.0.0)
 
 The package follows the [agent-plugins.org](https://agent-plugins.org) open
 standard: one canonical `plugin.json` + `mcp.json` + `skills/`, with each client's
 config under its own reverse-DNS `extensions` namespace
-(`com.anthropic.claude-code`, `com.openai.chatgpt`,
+(`com.anthropic.claude-code`, `com.openai`,
 `com.anthropic.claude-desktop`). The per-client manifests -
 `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, `.mcp.json` - are
 generated projections of that one manifest, so a capability is edited once.
@@ -110,14 +130,15 @@ content digest of the manifest, skills, command, and agent. The released bundle 
 signed by the Trulioo KYA issuer - the same authority that signs agent identities -
 so its key id resolves in the issuer's published JWKS.
 
-`attest-plugin.mjs` sits one level above this file, at the repository root. Run:
+The distributed `attest-plugin.mjs` sits one level above this package directory.
+From the directory containing `plugin.json`, run:
 
 ```sh
 node ../attest-plugin.mjs --verify --resolve
 ```
 
 It needs Node 18 or newer and no install step. Two things have to hold for it to
-print `ATTESTATION OK`, and it fails closed on either: the bytes on disk match what
+print `attestation VALID`, and it fails closed on either: the sealed bytes on disk match what
 was signed, and the signing key resolves in Trulioo's published JWKS.
 
 `--resolve` is what checks the second one, over the network. Leave it off and a
@@ -126,14 +147,25 @@ an attestation verified against a key carried inside its own file proves integri
 and nothing at all about provenance.
 
 See `com.trulioo.kya/README.md` for the wire format.
+The signed file set is declared by the attestation/verifier; this human README
+is not itself a signed claim. Syntax checking or a locally decoded integrity
+view does not verify the issuer key, current hosted service, account authority
+or quality of a returned business result.
 
 ## This directory is generated
 
-Do not send changes here. The package is produced from Trulioo's MCP server
-sources of truth and published by CI: skill bodies, the command set, and the
-client-manifest projections are regenerated and checked against the server on
-every release, and the attestation is re-signed. A hand-edit is reverted by the
-next publish - and would break the attestation in the meantime.
+In the published mirror, this directory is release output: changes belong in
+the maintained MCP server sources, not a hand-edited distribution. This source
+guide is maintained there; client-manifest projections and hosted copies remain
+generated by their original owner. Changes to sealed manifest/skill/command/agent
+bytes require the owner checks and a genuine newly issued attestation, never a
+local rewrite of the signature or hosted copy to make verification pass.
+
+If connection fails, verify client/workspace installation policy and OAuth first;
+an absent family may be disabled or not entitled. Report the observed mode,
+client and failing operation without token, credential or regulated subject
+data. Reconnecting and observing health alone does not qualify the affected
+populated workflow.
 
 Report issues to [mcp@trulioo.com](mailto:mcp@trulioo.com).
 

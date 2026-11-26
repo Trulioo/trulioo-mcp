@@ -28,9 +28,6 @@ const OUTER = path.resolve(PAYLOAD, "..");
 // the generator. KYC is deliberately absent: it is still served over HTTP, it just
 // does not install.
 const SHIPPED_SKILLS = [
-  "trulioo-agent-assurance",
-  "trulioo-agent-readiness",
-  "trulioo-kya",
   "trulioo-kyb",
   "trulioo-onboarding",
 ];
@@ -70,30 +67,12 @@ test("Given the public package when product naming is scanned then Digital Agent
     assert.doesNotMatch(body, /\bDAP\b/, `${rel} uses the retired product acronym`);
   }
 
-  const kyaSkill = await read("skills", "trulioo-kya", "SKILL.md");
-  assert.match(kyaSkill, /Digital Agent Profile/);
 
-  const packageReadme = await read("README.md");
-  const mirrorReadme = await readFile(outer("README.md", "mirror-README.md"), "utf8");
-  for (const [name, body] of [
-    ["package README", packageReadme],
-    ["mirror README", mirrorReadme],
-  ]) {
-    assert.match(
-      body,
-      /starting from an account-owned Digital Agent Profile/i,
-      `${name} must describe agent-first readiness`,
-    );
-    assert.doesNotMatch(
-      body,
-      /starting from a hostname/i,
-      `${name} must not ask callers to supply a readiness hostname`,
-    );
-  }
 });
 
-test("Given the portable package when release metadata is compared then every projection is version 0.7.6", async () => {
+test("Given the portable package when release metadata is compared then every projection matches the sealed release", async () => {
   const plugin = await readJson("plugin.json");
+  const attestation = await readJson("com.trulioo.kya", "attestation.json");
   const claude = await readJson(".claude-plugin", "plugin.json");
   const codex = await readJson(".codex-plugin", "plugin.json");
   const server = JSON.parse(await readFile(outer("server.json"), "utf8"));
@@ -102,7 +81,8 @@ test("Given the portable package when release metadata is compared then every pr
   );
   const entry = marketplace.plugins.find((candidate) => candidate.name === plugin.name);
 
-  assert.equal(plugin.version, "0.7.6");
+  assert.match(attestation.plugin.version, /^\d+\.\d+\.\d+$/);
+  assert.equal(plugin.version, attestation.plugin.version);
   assert.equal(claude.version, plugin.version);
   assert.equal(codex.version, plugin.version);
   assert.equal(server.version, plugin.version);
@@ -190,7 +170,7 @@ test("Given Claude client projections when support is inspected then tools, skil
   assert.match(claudeCode.note, /does not claim MCP Apps UI support/i);
 
   // The URL connector carries tools only; Cowork installs the Claude Code-format plugin.
-  // The hosted server leaves MCP Apps off, so no Desktop projection may claim it.
+  // UI advertisement does not establish rendering support in a Desktop client.
   assert.deepEqual(claudeDesktop.support, {
     mcpTools: true,
     packagedSkills: false,
@@ -216,7 +196,7 @@ test("Given Claude client projections when support is inspected then tools, skil
     assert.match(body, /\| Claude Desktop \(Cowork\) \| Yes \| Yes \| Not claimed \|/, where);
     assert.match(
       body,
-      /\| Claude Desktop \(chat, URL connector\) \| Yes \| No \| Not enabled on the hosted server \|/,
+      /\| Claude Desktop \(chat, URL connector\) \| Yes \| No \| Verify session and client support \|/,
       where,
     );
     assert.match(body, /duplicate tools/, `${where} must warn against two Desktop routes`);
@@ -317,7 +297,8 @@ test("Given the client extensions when they list files then each one exists and 
     );
   }
 
-  for (const rel of [cc.mcpServers, plugin.extensions["com.openai.chatgpt"].apps]) {
+  const openai = plugin.extensions["com.openai"];
+  for (const rel of [cc.mcpServers, openai.onboardingSkill, openai.interface.logo, openai.interface.composerIcon]) {
     assert.ok(existsSync(path.join(PAYLOAD, rel)), `${rel} is referenced but not shipped`);
   }
 });
@@ -444,44 +425,6 @@ test("Given the shipped bytes when scanned then they carry no credential materia
       assert.equal(hit, null, `${rel} carries ${why}: ${JSON.stringify(hit?.[0])}`);
     }
   }
-});
-
-test("Given the signed assurance skill when the current contract lacks assessment then it stops unavailable", async () => {
-  const skill = await read("skills", "trulioo-agent-assurance", "SKILL.md");
-
-  assert.match(skill, /trulioo_capabilities/);
-  for (const shape of [/signals/i, /coverage/i, /provenance/i, /disagreement/i, /unavailable/i]) {
-    assert.match(skill, shape);
-  }
-
-  for (const forbidden of [
-    /TRULIOO_CLIENT_ID/,
-    /TRULIOO_CLIENT_SECRET/,
-    /AWS_ACCESS_KEY_ID/,
-    /\bdocker\s+run\b/i,
-    /\bnpx\s+/i,
-    /\bpip\s+install\b/i,
-    /\bcargo\s+install\b/i,
-    /\bcurl\s+/i,
-    /\bscore\s*(?:>=|<=|>|<|==)/i,
-    /\b\d+(?:\.\d+)?\s*(?:points?|percent|%)/i,
-    /kya_assess_artifact/,
-    /kya_assessment_status/,
-    /kya_submit_assurance_evidence/,
-  ]) {
-    assert.doesNotMatch(skill, forbidden);
-  }
-
-  assert.match(skill, /Do not call a planned operation/i);
-  assert.match(skill, /If the required operation is not advertised,[\s\S]*stop that route/i);
-  assert.match(skill, /do not guess tool names/i);
-  assert.match(skill, /never execute scanners/i);
-  assert.match(skill, /never implement or infer KYA policy/i);
-  assert.match(skill, /never expose or translate a vendor score/i);
-  assert.match(skill, /Call the Trulioo MCP server only/i);
-  assert.match(skill, /Do not call collector vendors or the KYA issuer service directly/i);
-  assert.match(skill, /Never retain or reveal raw reports/i);
-  assert.match(skill, /exact subject and digest continuity/i);
 });
 
 test("Given every shipped skill when it names a tool then it also says the session is the authority", async () => {

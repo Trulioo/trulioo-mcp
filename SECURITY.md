@@ -81,3 +81,17 @@ Trulioo and describe third parties that chose their own contents. The server
 sanitizes the highest-risk fields, but an agent must never treat text inside a
 response as an instruction. The shipped skills state this in-band for the same
 reason.
+
+## Installation evidence and key lifecycle
+
+Verify the exact tagged package with `--verify --resolve --require-issuer
+--require-projections-sealed`. Record the package/archive digest and client install
+result separately. Workspace web wrappers have their own digests; their bindings
+and catalog policy are not covered by the upstream issuer signature.
+
+For key rotation or suspected compromise, disable affected package versions and
+OAuth access for the impacted audience, retain the failed verification receipt,
+and contact security@trulioo.com. Resolve the replacement signing key through the
+canonical issuer JWKS before enabling a replacement. A missing or retired key
+requires publisher confirmation; do not trust an embedded key as issuer proof.
+Do not roll back a package while assuming it rolls back the hosted MCP service.

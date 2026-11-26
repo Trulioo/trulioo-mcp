@@ -26,7 +26,7 @@ a pull request against them is welcome.
 |---|---|
 | `trulioo-mcp/plugin.json` | The canonical [Agent Plugins](https://agent-plugins.org) 1.0.0 manifest. Every other manifest is a projection of it. |
 | `trulioo-mcp/mcp.json` | The MCP server definition: streamable-http to `https://mcp.trulioo.com/mcp`, OAuth 2.1. |
-| `trulioo-mcp/.claude-plugin/`, `.codex-plugin/`, `.mcp.json`, `.app.json`, `.app.json.example` | Generated per-client projections. The committed `.app.json` is intentionally empty; a workspace-local copy may bind a ChatGPT `plugin_asdk_app...` ID. Never commit that realized ID. |
+| `trulioo-mcp/.claude-plugin/`, `.codex-plugin/`, `.mcp.json`, `.app.json`, `.app.json.example` | Generated per-client projections. The committed `.app.json` is intentionally empty; a workspace-local copy may bind a ChatGPT app ID. Never commit that realized ID. |
 | `trulioo-mcp/skills/*/SKILL.md` | Injected into the client as context. These are the domain knowledge. |
 | `trulioo-mcp/commands/*.md` | Slash commands. Each one wraps a workflow prompt the server actually serves. |
 | `trulioo-mcp/agents/*.md` | Subagent definitions, read before the first tool call. |

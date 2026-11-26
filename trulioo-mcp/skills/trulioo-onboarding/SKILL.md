@@ -29,6 +29,9 @@ Always run in this order:
       deployment's Trulioo client id + secret. Do not continue on "error".
 
 2. trulioo_capabilities()
+   -> if absent from tools/list: trulioo_find_tools({"query":"capabilities"})
+   -> read trulioo_tool_schema {"names":["trulioo_capabilities"]}
+   -> trulioo_invoke_tool {"name":"trulioo_capabilities","arguments":{}}
    -> cache the enabled tool names: resident AND deferred (see below)
    -> never call or promise a tool that is not listed
    -> DocV, standalone AML and monitoring are used only when listed here
@@ -74,7 +77,11 @@ destructive tools; those are always resident, so call them directly.
 
 ## Billed and consequential calls
 
-The server runs what an authenticated session asks for; confirming is your job. Before
+The account's package must be provisioned for the requested ownership or deep
+research capability. Server flags advertise tools; they do not grant an entitlement.
+
+Confirm with the user; server scopes, entitlements, quotas and audit enforce
+authority separately. Chat approval grants no permission or spending cap. Before
 `kyb_verify` (above all when it requests ownership or AML), `kyb_run_follow_up`,
 `aml_screen`, `kyc_verify`, `docv_create_session`, or a KYA issue or revoke, tell the user
 what will be submitted and, on a `live` session, that it is a billed live call. Call it
@@ -99,7 +106,7 @@ contract: stop and tell the user.
 | Upstream reached | Simulator | Real Trulioo | Real Trulioo |
 | `VerificationType` | `Demo` | `Demo` | `Live` |
 | Subjects | Synthetic fixtures | Your account's test entities | Real people/businesses |
-| Rate limits | None | Active | Active |
+| Rate limits | Deployment-dependent | Active | Active |
 
 The authenticated session decides the mode, and `trulioo_health` is how you read
 it. It is bound to the CREDENTIAL you authenticated with: do not infer it from the
@@ -120,9 +127,10 @@ same `400`, never a silent fallback to a live session; scopes that are not ours 
 ignored; a `mode` and a `scope` that disagree are refused, so send one. No tool argument
 does this - only the bootstrap, and only downward.
 
-Every tool result carries a `test_mode` marker. `mode`, `data` and `verification_type` are
-on all of them; the prose `notice` is sent once per session and then suppressed. An absent
-`notice` is NOT a mode change - branch on `data`.
+Inspect returned `test_mode` and provenance. Orientation may expose only `mode`
+and `sandbox`, without `data` or `verification_type`. Missing provenance proves
+no mode change: check health and the result's evidence before claiming live or
+synthetic verification.
 
 There is no test-entity catalogue to read any more: `test_entities` and `test_personas` are
 declared and always null, and the `seeding_request` block is gone. In

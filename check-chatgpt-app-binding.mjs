@@ -26,10 +26,12 @@ if (bindingPath) {
       && rootKeys[0] === "apps"
       && appKeys.length === 1
       && appKeys[0] === "trulioo"
-      && appFields.length === 1
-      && appFields[0] === "id"
-      && /^plugin_asdk_app_[A-Za-z0-9_-]+$/.test(trulioo.id)
-      && !trulioo.id.includes("REPLACE_WITH_CHATGPT_CONNECTION_ID");
+      && appFields.includes("id")
+      && appFields.every((field) => field === "id" || field === "required")
+      && (trulioo.required === undefined || typeof trulioo.required === "boolean")
+      && typeof trulioo.id === "string"
+      && /^(?:asdk_app_|connector_|templated_apps_|plugin_asdk_app_)[A-Za-z0-9_-]+$/.test(trulioo.id)
+      && !/replace_with_/i.test(trulioo.id);
   } catch {
     valid = false;
   }
@@ -37,7 +39,7 @@ if (bindingPath) {
 
 if (!valid) {
   console.error(
-    "ChatGPT connection binding invalid: expected one realized Trulioo plugin_asdk_app id",
+    "ChatGPT connection binding invalid: expected one realized Trulioo app id and optional boolean required policy",
   );
   process.exit(1);
 }
