@@ -1,8 +1,8 @@
 {
   "schema": "com.trulioo.plugin-distribution/v1",
-  "version": "0.7.9",
-  "tag": "v0.7.9",
-  "source_commit": "34af10964842bc8fdf71f3db9b9c5887f0024028",
-  "source_plugin_tree": "63ba62709fb0e77e736242ef9e03fce71a3516c3",
-  "managed_tree_sha256": "sha256:74a063107ba5b74b998b55b28202a6390d0fb2b12415bfa6b5f66a7382bc68ea"
+  "version": "0.7.10",
+  "tag": "v0.7.10",
+  "source_commit": "d4febc15934b58aa373b0dfbdc93620ca4e25372",
+  "source_plugin_tree": "f16543d5395b068bae98c0713be3dd36115e9d10",
+  "managed_tree_sha256": "sha256:c8b197f6f822ae481801fd02459206197265aff87f20eec82d292e1cb5814d90"
 }

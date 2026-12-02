@@ -7,7 +7,7 @@
     "url": "https://mcp.trulioo.com/developer/"
   },
   "description": "Trulioo business verification, beneficial ownership, and business research for AI agents - hosted MCP tools, product skills, and guided due-diligence workflows.",
-  "version": "0.7.9",
+  "version": "0.7.10",
   "plugins": [
     {
       "name": "trulioo-mcp",
@@ -15,9 +15,9 @@
         "source": "git-subdir",
         "url": "https://github.com/Trulioo/trulioo-mcp.git",
         "path": "trulioo-mcp",
-        "ref": "v0.7.9"
+        "ref": "v0.7.10"
       },
-      "version": "0.7.9",
+      "version": "0.7.10",
       "description": "Search for and verify businesses, map beneficial ownership, and research business insights over Trulioo's hosted MCP server. Capabilities and package coverage come from the connected session.",
       "category": "verification",
       "keywords": [

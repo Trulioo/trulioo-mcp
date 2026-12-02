@@ -45,10 +45,15 @@ performing consequential/billed actions need their own account authority.
 
 ### Claude Desktop
 
-- **Chat**: add `https://mcp.trulioo.com/mcp` as a custom connector (Settings >
-  Connectors), then press **Connect**; the Trulioo OAuth flow opens in a browser.
+- **Chat, direct connector**: add `https://mcp.trulioo.com/mcp` as a custom
+  connector, then press **Connect**; the Trulioo OAuth flow opens in a browser.
   On Team and Enterprise plans an organization Owner adds the connector first.
-  Chat uses the MCP tools only.
+  This direct URL route supplies MCP tools, not the packaged plugin components.
+- **Chat, plugin**: where the organization offers this plugin in **Customize >
+  Plugins**, install it and connect its fixed remote server from the plugin's
+  **Connectors** tab. Chat loads the packaged skills and treats commands as
+  skills; it ignores the packaged agent. Installation alone does not connect
+  the server or grant access to an account.
 - **Cowork**: install this plugin from the marketplace, as in Claude Code; Cowork
   loads the skills, command and agent too.
 
@@ -71,13 +76,19 @@ configuration are Desktop-only. Complete OAuth and check health before use.
 |---|---|---|---|
 | Claude Code | Yes | Yes | Not claimed by this projection |
 | Claude Desktop (Cowork) | Yes | Yes | Not claimed |
+| Claude chat (web/Desktop, plugin route) | Yes, after connecting the remote server | Skills and commands-as-skills; agent ignored | Verify session and actual rendering |
 | Claude Desktop (chat, URL connector) | Yes | No | Verify session and client support |
 | ChatGPT | Yes | Skills through the appropriate plugin route; Claude assets require host validation | Verify session and actual rendering |
 | Claude API MCP connector | Tools only | No | No |
 
-Desktop chat loads only the MCP tools; Cowork installs the full plugin. The Claude
-API MCP connector is a separate tools-only integration; it does not consume MCP
-resources or render MCP Apps UI.
+Desktop chat's direct URL route loads only MCP tools. A chat plugin install also
+loads skills and commands-as-skills; Cowork and Claude Code load the packaged
+agent too. See Claude's current [plugin platform support](https://claude.com/docs/plugins/platform-support)
+for installation and organization controls. App rendering remains a separate
+host capability and requires an actual rendered result; reading card HTML in
+Claude Code's CLI does not prove rendering. The Claude API MCP connector is a
+separate tools-only integration; it does not consume MCP resources or render
+MCP Apps UI.
 
 ## What you get
 

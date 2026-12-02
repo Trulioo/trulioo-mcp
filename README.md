@@ -37,7 +37,7 @@ resident set are found with `trulioo_find_tools` and called through
 **OpenAI Codex:**
 
 ```
-codex plugin marketplace add Trulioo/trulioo-mcp --ref v0.7.9
+codex plugin marketplace add Trulioo/trulioo-mcp --ref v0.7.10
 ```
 
 Then open Codex's plugin browser, select **Trulioo** from the added marketplace,

@@ -3,7 +3,7 @@
   "name": "com.trulioo/trulioo-mcp",
   "description": "Business verification (KYB) and beneficial ownership for AI agents, over Trulioo's hosted MCP server. Reads the tool contract the connected session advertises instead of assuming one.",
   "title": "Trulioo",
-  "version": "0.7.9",
+  "version": "0.7.10",
   "websiteUrl": "https://mcp.trulioo.com/developer/",
   "repository": {
     "url": "https://github.com/Trulioo/trulioo-mcp",

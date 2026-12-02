@@ -39,7 +39,7 @@ Always run in this order:
 3. config_discover_account()
    -> returns available package_ids for this account
    -> package support is separate from server tool enablement
-   -> cache result: packages rarely change per session
+   -> reuse observed context for discussion; execution revalidates current scope
 
 4. config_describe_context(package_id, country_code)
    -> returns exact field names, required consents, data sources, subdivisions
@@ -156,3 +156,7 @@ credential was presented at all before concluding it is wrong.
 
 - `kyb_due_diligence_workflow` prompt
 - `trulioo://config/{pkg}/{cc}` resource
+
+## Product routing and scope
+
+KYA is core on its separate authenticated MCP at https://agent.mcp.trulioo.com/mcp. Business discovery supplies routing only; do not turn business search into KYA. Experimental is a client opt-in for additional provisioned product starters such as KYC or Bank, not execution authority. Do not offer optional recommendations or suggestion chips. Package configuration determines supported fields, checks and consent; a cached read does not authorize submission.
