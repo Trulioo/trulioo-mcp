@@ -1,5 +1,24 @@
 # Changelog - trulioo-mcp
 
+## v0.7.11
+
+    trulioo-mcp v0.7.11
+    
+    Portable Agent Plugin (agent-plugins.org 1.0.0). Business verification (KYB),
+    beneficial ownership, and cited product-document answers for AI agents, over
+    Trulioo's hosted MCP server. Reads the tool contract the connected session
+    advertises instead of assuming one.
+    
+    KYA attestation:
+      issuer         Trulioo (kya:trulioo:plugin-issuer)
+      kid            trulioo-attestation-1
+      mode           issuer-signed (kid resolves in the issuer JWKS)
+      subject_digest sha256:b95e706b4933a39fd25f1509683fd8216c556711b39afd4a84d346ef23530bb8
+      sealed files   11 (manifest + mcp + skills + commands + agent)
+    
+    Verify:  node attest-plugin.mjs --verify --resolve
+    Install: /plugin marketplace add Trulioo/trulioo-mcp  ->  /plugin install trulioo-mcp@trulioo
+
 ## v0.7.10
 
     trulioo-mcp v0.7.10

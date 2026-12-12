@@ -4,7 +4,7 @@ contact_links:
     url: https://github.com/Trulioo/trulioo-mcp/blob/main/SECURITY.md
     about: Do not open a public issue. Report privately to security@trulioo.com.
   - name: Credentials, packages, or entitlements
-    url: mailto:mcp@trulioo.com
+    url: mailto:support@trulioo.com
     about: Account matters are not handled through issues.
   - name: What the plugin ships, and what it does not
     url: https://github.com/Trulioo/trulioo-mcp/blob/main/AGENTS.md

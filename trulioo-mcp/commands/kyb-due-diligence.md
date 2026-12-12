@@ -1,14 +1,16 @@
 ---
-description: Search and verify a business, preserving requested ownership or Business Risk intent and original transaction identity.
+description: Verify a business directly by default or use an explicitly requested search selection, then read transaction-bound KYB lifecycle and specialty snapshots.
 argument-hint: "[business_name] [country_code]"
 ---
 
-Use `$ARGUMENTS` as supplied context and follow `trulioo-onboarding` and `trulioo-kyb`. Resolve missing identity or country, current package support and consent from the advertised contract. Search and present candidates for required selection, review the actual checks, then submit only the approved scope. Do not invent a country or add ownership, screening or another product automatically.
+For product guidance, call `ask_docs` and use only its returned citations. It is documentation, not authorization, and does not change verification or account state.
 
-Read the original transaction until its actual result is available. For requested UBO Discovery, use the provisioned named KYB option and source-attributed result; do not substitute Internal analysis. For deep research use Horizon Business Risk on the KYB transaction and reuse its report. Summarize actual outcomes and evidence limitations. Do not offer optional recommendations or chips.
+Use `$ARGUMENTS` as supplied context and follow `trulioo-onboarding` and `trulioo-kyb`. For a clear business and country, review then call direct `kyb_verify` with root `country_code`, root `business_name`, optional BRN/`business_data_fields`, and only outer exact optional `package_id`. Do not require Search.
 
-Read `ubo_evidence` and `ubo_evidence_note` before reporting ownership. Preserve the supplied evidence limitations; do not claim verified beneficial ownership from a supplier graph.
+Before verification, satisfy the configured datasource consent obligations and obtain the user's authorization for the reviewed Verify request.
 
-Read the mode from `trulioo_health` and returned `test_mode` provenance. Do not infer Sandbox or Live from an endpoint, package name or missing provenance.
+Search only when selection is requested or direct identity is insufficient. For a requested selection, call `kyb_search` once, then call `kyb_verify` once with only `search_selection`. It is authoritative and has only `search_id`, `pick`, and `entity_key`; do not combine it with direct roots. Submit either direct identity or the search selection, never both.
 
-For deferred operations, use `trulioo_find_tools`, then `trulioo_tool_schema`, then `trulioo_invoke_tool` with the current advertised arguments.
+During the original `kyb_verify`, the selected package and country derive enabled UBO Discovery, Web Insights, and Business Risk enrichments internally. The outer exact optional `package_id` only selects an eligible Verify package; do not send enrichment flags or manually control capabilities.
+
+Use `transaction_get(transaction_id)` for its compact, effect-free lifecycle view. For ownership, use only `kyb_ubo_discovery_get(transaction_id)` on the original Verify transaction. It is a transaction-bound local read that never calls a provider, polls, bills, retries, or changes state. Its result is a persisted ownership snapshot, not a flat ownership-graph field. Treat the ownership snapshot as supplier ownership evidence, not source-document evidence: it has no source document, retrieval date, or content hash for the ownership relationships. It does not prove execution, completeness, or register coverage. Use `kyb_web_insights_get(transaction_id)` or `kyb_business_risk_get(transaction_id)` only to read the corresponding package-derived snapshot for that same transaction. No request starts work after Verify.

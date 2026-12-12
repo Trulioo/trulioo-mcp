@@ -32,7 +32,7 @@ endpoint.
 **Found a security issue?** Do not open an issue. Read [SECURITY.md](SECURITY.md).
 
 **Need credentials, a package, or an entitlement?** That is an account matter:
-<mcp@trulioo.com>.
+<support@trulioo.com>.
 
 ## Verifying a release yourself
 
@@ -40,14 +40,10 @@ You do not need to trust this repository's contents to check them:
 
 ```sh
 node attest-plugin.mjs --verify --resolve
-node --test
 ```
 
-Both run from the repository root. `node --test` takes no path on purpose: it finds
-`trulioo-mcp/tests/*.test.mjs` by itself, and passing the directory instead
-(`node --test trulioo-mcp/tests/`) is rejected by Node 26.
-
-Node 18 or newer; no dependencies to install. The first command fails closed unless
+Run from the repository root with Node 18 or newer; no dependencies to install.
+Tests run in the maintained source repository before publication. This command fails closed unless
 the bytes match what was signed and the signing key resolves in Trulioo's published
 JWKS. If it prints `ATTESTATION INVALID` on a released tag, that is worth an issue -
 or a security report, if you think you know why.

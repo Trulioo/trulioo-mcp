@@ -505,12 +505,16 @@ const requireProjectionsSealedFlag = args.includes("--require-projections-sealed
 // malformed body missing jws/kid, a network error) into the clean
 // "ATTESTATION INVALID" path instead of an unhandledRejection stack trace.
 async function main() {
-  if (mode === "--sign") await doSign();
+  if (mode === "--subject" && args.length === 1) {
+    const manifest = JSON.parse(readFileSync(join(PLUGIN, "plugin.json"), "utf8"));
+    console.log(JSON.stringify({ subject: `${manifest.name}@${manifest.version}`, ...computeSubject() }));
+  }
+  else if (mode === "--sign") await doSign();
   else if (mode === "--verify" || mode === "--check") {
     await doVerify(resolveFlag, requireIssuerFlag, requireProjectionsSealedFlag);
   }
   else {
-    console.error("usage: node attest-plugin.mjs --sign | --verify [--resolve] "
+    console.error("usage: node attest-plugin.mjs --subject | --sign | --verify [--resolve] "
       + "[--require-issuer] [--require-projections-sealed]");
     process.exit(2);
   }

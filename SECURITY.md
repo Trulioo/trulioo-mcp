@@ -3,7 +3,7 @@
 ## Reporting a vulnerability
 
 Report security issues in this plugin or in the hosted MCP endpoints privately to
-**<security@trulioo.com>**, copying <mcp@trulioo.com>. Do not open a public GitHub
+**<security@trulioo.com>**, copying <support@trulioo.com>. Do not open a public GitHub
 issue for a security report.
 
 Include a description, steps to reproduce, and the impact you observed. We

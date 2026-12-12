@@ -1,4 +1,4 @@
-# Trulioo - portable, KYA-signed Agent Plugin
+# Trulioo MCP plugin
 
 Give an AI agent business verification, ownership and research evidence from
 Trulioo, with the source, coverage and limitations returned by each check.
@@ -9,21 +9,13 @@ ChatGPT, OpenAI Codex, and Claude Desktop to Trulioo's hosted MCP server. It shi
 the tool surface plus the skills, the guided command, and the orchestration agent
 that tell a model how to read the results correctly.
 
-- **KYB** - business search, verification, beneficial ownership, reporting, and
-  change monitoring across global registry data.
-- **Web Insights** - business website and reputation evidence when the selected
-  account and package support it.
-- **Horizon** - deeper business research when the connected session advertises it.
-
-Agent identity, credentials and spend mandates belong to the separate native
-Agent/KYA plugin. This standard plugin provides the business verification flow.
-
-Your session may advertise more than that - person verification, sanctions and PEP
-screening, document verification, age assurance. Those are off by default or ride an
-account entitlement, so `trulioo_capabilities` is the authority on what you actually
-have, not this page. The server uses progressive discovery: tools outside the small
-resident set are found with `trulioo_find_tools` and called through
-`trulioo_invoke_tool`.
+The connected account determines available capabilities, coverage and required
+inputs. `trulioo_health` reports the selected connection's mode and availability.
+The agent keeps execution within your requested business workflow. The server
+exposes a small fixed set of direct tools - business search and verification
+(`kyb_search`, `kyb_verify`), transaction reads (`transaction_get` and the
+UBO Discovery, Web Insights and Business Risk readers), documentation
+(`ask_docs`) and account analytics - with no discovery indirection.
 
 ## Install
 
@@ -37,18 +29,19 @@ resident set are found with `trulioo_find_tools` and called through
 **OpenAI Codex:**
 
 ```
-codex plugin marketplace add Trulioo/trulioo-mcp --ref v0.7.10
+codex plugin marketplace add Trulioo/trulioo-mcp --ref v0.7.11
 ```
 
 Then open Codex's plugin browser, select **Trulioo** from the added marketplace,
 and install and enable it. Adding the marketplace only registers the source.
 
-**Claude Desktop** - in chat, add `https://mcp.trulioo.com/mcp` as a custom
-connector (Settings > Connectors) and press **Connect**; OAuth runs then. On Team and
-Enterprise plans an organization Owner adds it first. Chat gets the MCP tools only.
-In Cowork, install the plugin from the marketplace instead to get the skills,
-command and agent. Use one route per Desktop app: the plugin plus a separate URL
-connector means two OAuth grants and duplicate tools.
+**Claude chat (web/Desktop)** - where your organization offers Trulioo under
+**Customize > Plugins**, install it and connect its server from **Connectors**.
+Chat loads the skills and commands-as-skills; it ignores the packaged agent.
+Alternatively, add `https://mcp.trulioo.com/mcp` as a custom connector and press
+**Connect** for tools only. On Team and Enterprise plans an organization Owner
+adds the connector first. In Cowork, the plugin also loads the packaged agent.
+Choose one route per app to avoid duplicate tools and OAuth grants.
 
 **ChatGPT** - add the hosted MCP server as a remote connector by URL:
 `https://mcp.trulioo.com/mcp`.
@@ -61,13 +54,9 @@ configuration are Desktop-only. Complete OAuth and check health before use.
 Every client connects to the same hosted endpoint. Complete Trulioo's OAuth 2.1
 flow (authorization code + PKCE) and choose **Sandbox** to try synthetic results
 without Trulioo API credentials. Live verification requires your own credentials
-or an authorized staff sign-in. Sessions last 30 days, extended by activity, up to 90
-days. No token or client secret is stored in this package. The agent requests confirmation before billed actions; server scopes, entitlements
-and quotas enforce authority independently. Chat confirmation is not a spending cap.
-
-For direct anonymous MCP testing, use `https://mcp.trulioo.com/mock/mcp` with
-authentication set to None. Its feature set is limited; check `trulioo_health`
-and `trulioo_capabilities`. The website root is a setup page, not an MCP URL.
+or an authorized staff sign-in. The agent explains
+consequential actions and obtains required review and consent. Server scopes,
+entitlements and trusted-review requirements enforce authority independently.
 
 For a quick CLI sandbox with no sign-in:
 
@@ -95,20 +84,20 @@ MCP access token for `/mcp`.
 |---|---|---|---|
 | Claude Code | Yes | Yes | Not claimed by this projection |
 | Claude Desktop (Cowork) | Yes | Yes | Not claimed |
+| Claude chat (web/Desktop, plugin route) | Yes, after connection | Skills and commands-as-skills; agent ignored | Verify session and actual rendering |
 | Claude Desktop (chat, URL connector) | Yes | No | Verify session and client support |
 | ChatGPT | Yes | Skills through the appropriate plugin route; Claude assets require host validation | Verify session and actual rendering |
 | Claude API MCP connector | Tools only | No | No |
 
-Desktop chat loads only the MCP tools; Cowork installs the full plugin. The Claude
-API MCP connector is tools only and does not consume MCP resources or render MCP
-Apps UI.
+Desktop chat's direct connector loads tools only; its plugin route also loads
+skills. Cowork installs the full plugin. The Claude API MCP connector is tools
+only and does not consume MCP resources or render MCP Apps UI.
 
 ## First run
 
 Ask the agent to read its own contract before anything else:
 
-> Call `trulioo_health`; discover `trulioo_capabilities` with `trulioo_find_tools`,
-> read its schema, and invoke it if deferred. Tell me what this session can do.
+> Call `trulioo_health` and tell me what this session can do.
 
 `trulioo_health` reports the session's **mode** - `sandbox`, `test`, or `live`. The
 mode is bound to the credential you authenticated with, not to the URL, so read it
@@ -151,54 +140,20 @@ key ids).
 
 A tool schema says what arguments to send. It does not say that business search
 returns `RecordStatus: "nomatch"` while real candidates sit in the response, or
-that an ownership graph arrives with `ubo_evidence: false` because it is a
-supplier's assertion rather than a register filing. Those are the mistakes that
+that an ownership graph is a supplier's assertion rather than a register
+filing. Those are the mistakes that
 produce a confidently wrong answer, and the skills exist to head them off.
 
 | Skill | Covers |
 |---|---|
 | `trulioo-onboarding` | Read the session's contract first: health, capabilities, packages, country context |
-| `trulioo-kyb` | Business search, verification, beneficial ownership, reporting, monitoring |
+| `trulioo-kyb` | Business search, verification, source-attributed ownership, Web Insights, Business Risk and reports |
 
 Plus one slash command, `/trulioo-mcp:kyb-due-diligence`, and the
 `identity-orchestrator` agent, which picks the tools the session advertises and
 never turns a single signal into a decision.
 
-## Repository layout
-
-```
-attest-plugin.mjs                  # portable KYA attestation verifier (node, stdlib only)
-AGENTS.md                          # orientation for coding agents working in this repo
-CONTRIBUTING.md  SECURITY.md       # how to report a problem; how to report a vulnerability
-server.json                        # MCP Registry manifest for the hosted server
-.claude-plugin/marketplace.json    # Claude Code marketplace catalog
-.agents/plugins/marketplace.json   # ChatGPT / Codex marketplace catalog
-.github/                           # issue forms + PR template (intake, not CI)
-trulioo-mcp/                       # the installable plugin payload
-  plugin.json                      #   canonical Agent Plugins 1.0.0 manifest
-  mcp.json                         #   points at https://mcp.trulioo.com/mcp (OAuth)
-  .claude-plugin/plugin.json       #   Claude Code projection
-  .codex-plugin/plugin.json        #   ChatGPT / Codex projection
-  .mcp.json                        #   Claude Code MCP server projection
-  .app.json                        #   Empty, portable ChatGPT workspace binding
-  .app.json.example                #   ChatGPT connection binding template
-  com.trulioo.kya/                 #   the attestation (attestation.json + README)
-  skills/ commands/ agents/        #   what gets injected into the client
-  tests/                           #   test suite over the shipped bytes (node --test)
-  LICENSE                          #   Apache 2.0
-```
-
-## Contributing
-
-This repository is a **generated mirror**: everything listed above except `.github/`
-is produced from Trulioo's MCP server sources of truth and replaced by CI on every
-release, so a pull request against those paths is reverted by the next one. Open an
-issue instead - the [bug report form](.github/ISSUE_TEMPLATE/bug-report.yml) asks for
-the file and the sentence, which maps straight onto the generated source and gets a
-test so it cannot come back. See [CONTRIBUTING.md](CONTRIBUTING.md) for the detail, and
-read [SECURITY.md](SECURITY.md) first for anything security-sensitive.
-
-Questions, credential requests, and bug reports: <mcp@trulioo.com>.
+Support: <support@trulioo.com>.
 
 ## License
 

@@ -11,44 +11,44 @@
   },
   "plugin": {
     "name": "trulioo-mcp",
-    "version": "0.7.10"
+    "version": "0.7.11"
   },
-  "subject_digest": "sha256:329c959a50f05fece4024ec9c74c2db80700de5b6e69eb9c9b62b788ce1ad8c9",
+  "subject_digest": "sha256:b95e706b4933a39fd25f1509683fd8216c556711b39afd4a84d346ef23530bb8",
   "files": {
-    "plugin.json": "sha256:904c87ef03034cf179c7114d16d688207c9d3b591e68e863f01a22b1a044b708",
+    "plugin.json": "sha256:b932866305e6822843a1014a1247c27db280f75351bc50e55902031137892982",
     "mcp.json": "sha256:252c9a27b62e7d4d6c1848dcc4302e691f34868dcaf3edc40541458e855b83ff",
-    "skills/trulioo-kyb/SKILL.md": "sha256:8ab249bb22b325eea9c812cde41228e21f5d3cb0e102e5866e9ffd982e486f2b",
-    "skills/trulioo-onboarding/SKILL.md": "sha256:e81674199230f500a3f325cca4c707fefdd6032e16f2e56269f7503dd822727c",
-    "commands/kyb-due-diligence.md": "sha256:393961083b85e3d3f0dc42e0c9c89f82d2d4c06550f7753a451e070227a164fd",
-    "agents/identity-orchestrator.md": "sha256:4347b0a3a071e1bd0a47851c5273c4ba36fa950a9d58a21f7f4dcec75ec109ea",
+    "skills/trulioo-kyb/SKILL.md": "sha256:8c15b9ed11cab30e9b24f569ea9432df7b70ebbf6e69a34f86246103a4a0c9b2",
+    "skills/trulioo-onboarding/SKILL.md": "sha256:e78af3dfe7b64490dae21bf9e354690381b8e55e7376ae5019e8b4c8958fece0",
+    "commands/kyb-due-diligence.md": "sha256:904dc34effbbf32d6c88d2577f44652472dffd07de0130a6b5a3a51a0db35d5b",
+    "agents/identity-orchestrator.md": "sha256:2a54be2284968b1f4e90ec904fc200c39cee99baf9374f132c85313f8e7e4b92",
     "assets/trulioo-icon.png": "sha256:ff0a484a66183468485aa473815f94498ec94d29af5e74e26d5c3b86c363c974",
-    ".claude-plugin/plugin.json": "sha256:2389a56aa5fd0307ac2ff2a201acb3eb63124ed018398c321edf4143dee06a3d",
-    ".codex-plugin/plugin.json": "sha256:4c157a3a258827d81d8e70c8411d18b7f9fafe63dac45c1ca7b203d01f184603",
+    ".claude-plugin/plugin.json": "sha256:e160d167791669f1929e12274bb280e337283d4606ec1d8da73d6ce85acffd83",
+    ".codex-plugin/plugin.json": "sha256:1a3c28536865ddf1a9b35452300e051791a8524c45fd23d4b89a099d5bc877d9",
     ".mcp.json": "sha256:4fadfcd6930263db947eed8386981d11f05644431e5b011a6d35f7fd61e5ff76",
     ".app.json.example": "sha256:ba7197e3190be6f1524cf37e73f0d49ff37b4545aa48f8ed39e072a4ef54e063"
   },
   "claims": {
     "spec": "com.trulioo.kya/artifact-attestation/1.0.0",
-    "subject": "trulioo-mcp@0.7.10",
+    "subject": "trulioo-mcp@0.7.11",
     "subject_kind": "plugin",
-    "subject_digest": "sha256:329c959a50f05fece4024ec9c74c2db80700de5b6e69eb9c9b62b788ce1ad8c9",
+    "subject_digest": "sha256:b95e706b4933a39fd25f1509683fd8216c556711b39afd4a84d346ef23530bb8",
     "files": {
       ".app.json.example": "sha256:ba7197e3190be6f1524cf37e73f0d49ff37b4545aa48f8ed39e072a4ef54e063",
-      ".claude-plugin/plugin.json": "sha256:2389a56aa5fd0307ac2ff2a201acb3eb63124ed018398c321edf4143dee06a3d",
-      ".codex-plugin/plugin.json": "sha256:4c157a3a258827d81d8e70c8411d18b7f9fafe63dac45c1ca7b203d01f184603",
+      ".claude-plugin/plugin.json": "sha256:e160d167791669f1929e12274bb280e337283d4606ec1d8da73d6ce85acffd83",
+      ".codex-plugin/plugin.json": "sha256:1a3c28536865ddf1a9b35452300e051791a8524c45fd23d4b89a099d5bc877d9",
       ".mcp.json": "sha256:4fadfcd6930263db947eed8386981d11f05644431e5b011a6d35f7fd61e5ff76",
-      "agents/identity-orchestrator.md": "sha256:4347b0a3a071e1bd0a47851c5273c4ba36fa950a9d58a21f7f4dcec75ec109ea",
+      "agents/identity-orchestrator.md": "sha256:2a54be2284968b1f4e90ec904fc200c39cee99baf9374f132c85313f8e7e4b92",
       "assets/trulioo-icon.png": "sha256:ff0a484a66183468485aa473815f94498ec94d29af5e74e26d5c3b86c363c974",
-      "commands/kyb-due-diligence.md": "sha256:393961083b85e3d3f0dc42e0c9c89f82d2d4c06550f7753a451e070227a164fd",
+      "commands/kyb-due-diligence.md": "sha256:904dc34effbbf32d6c88d2577f44652472dffd07de0130a6b5a3a51a0db35d5b",
       "mcp.json": "sha256:252c9a27b62e7d4d6c1848dcc4302e691f34868dcaf3edc40541458e855b83ff",
-      "plugin.json": "sha256:904c87ef03034cf179c7114d16d688207c9d3b591e68e863f01a22b1a044b708",
-      "skills/trulioo-kyb/SKILL.md": "sha256:8ab249bb22b325eea9c812cde41228e21f5d3cb0e102e5866e9ffd982e486f2b",
-      "skills/trulioo-onboarding/SKILL.md": "sha256:e81674199230f500a3f325cca4c707fefdd6032e16f2e56269f7503dd822727c"
+      "plugin.json": "sha256:b932866305e6822843a1014a1247c27db280f75351bc50e55902031137892982",
+      "skills/trulioo-kyb/SKILL.md": "sha256:8c15b9ed11cab30e9b24f569ea9432df7b70ebbf6e69a34f86246103a4a0c9b2",
+      "skills/trulioo-onboarding/SKILL.md": "sha256:e78af3dfe7b64490dae21bf9e354690381b8e55e7376ae5019e8b4c8958fece0"
     },
     "issuer_id": "kya:trulioo:plugin-issuer",
     "issuer_uri": "https://identity.trulioo.com",
     "tenant": "acct_01kzak7he0bj4fh0mj5dtnd4s7",
     "statement": "Issued by KYA issuer 'kya:trulioo:plugin-issuer' at the request of tenant 'acct_01kzak7he0bj4fh0mj5dtnd4s7'; the subject_digest seals the artifact content."
   },
-  "jws": "eyJhbGciOiJFZERTQSIsImtpZCI6InRydWxpb28tYXR0ZXN0YXRpb24tMSIsInR5cCI6Imt5YS1hcnRpZmFjdC1hdHRlc3RhdGlvbitqd3MifQ.eyJzcGVjIjoiY29tLnRydWxpb28ua3lhL2FydGlmYWN0LWF0dGVzdGF0aW9uLzEuMC4wIiwic3ViamVjdCI6InRydWxpb28tbWNwQDAuNy4xMCIsInN1YmplY3Rfa2luZCI6InBsdWdpbiIsInN1YmplY3RfZGlnZXN0Ijoic2hhMjU2OjMyOWM5NTlhNTBmMDVmZWNlNDAyNGVjOWM3NGMyZGI4MDcwMGRlNWI2ZTY5ZWI5YzliNjJiNzg4Y2UxYWQ4YzkiLCJmaWxlcyI6eyIuYXBwLmpzb24uZXhhbXBsZSI6InNoYTI1NjpiYTcxOTdlMzE5MGJlNmYxNTI0Y2YzN2U3M2YwZDQ5ZmYzN2I0NTQ1YWE0OGY4ZWQzOWUwNzJhNGVmNTRlMDYzIiwiLmNsYXVkZS1wbHVnaW4vcGx1Z2luLmpzb24iOiJzaGEyNTY6MjM4OWE1NmFhNWZkMDMwN2FjMmZmMmEyMDFhY2IzZWI2MzEyNGVkMDE4Mzk4YzMyMWVkZjQxNDNkZWUwNmEzZCIsIi5jb2RleC1wbHVnaW4vcGx1Z2luLmpzb24iOiJzaGEyNTY6NGMxNTdhM2EyNTg4MjdkODFkOGU3MGM4NDExZDE4YjdmOWZhZmU2M2RhYzQ1YzFjYTdiMjAzZDAxZjE4NDYwMyIsIi5tY3AuanNvbiI6InNoYTI1Njo0ZmFkZmNkNjkzMDI2M2RiOTQ3ZWVkODM4Njk4MWQxMWYwNTY0NDQzMWU1YjAxMWE2ZDM1ZjdmZDYxZTVmZjc2IiwiYWdlbnRzL2lkZW50aXR5LW9yY2hlc3RyYXRvci5tZCI6InNoYTI1Njo0MzQ3YjBhM2EwNzFlMWJkMGE0Nzg1MWM1MjczYzRiYTM2ZmE5NTBhOWQ1OGEyMWY3ZjRkY2VjNzVlYzEwOWVhIiwiYXNzZXRzL3RydWxpb28taWNvbi5wbmciOiJzaGEyNTY6ZmYwYTQ4NGE2NjE4MzQ2ODQ4NWFhNDczODE1Zjk0NDk4ZWM5NGQyOWFmNWU3NGUyNmQ1YzNiODZjMzYzYzk3NCIsImNvbW1hbmRzL2t5Yi1kdWUtZGlsaWdlbmNlLm1kIjoic2hhMjU2OjM5Mzk2MTA4M2I4NWUzZDNmMGRjNDJlMGM5Yzg5ZjgyZDJkNGMwNjU1MGY3NzUzYTQ1MWUwNzAyMjdhMTY0ZmQiLCJtY3AuanNvbiI6InNoYTI1NjoyNTJjOWEyN2I2MmU3ZDRkNmMxODQ4ZGNjNDMwMmU2OTFmMzQ4NjhkY2FmM2VkYzQwNTQxNDU4ZTg1NWI4M2ZmIiwicGx1Z2luLmpzb24iOiJzaGEyNTY6OTA0Yzg3ZWYwMzAzNGNmMTc5YzcxMTRkMTZkNjg4MjA3YzlkM2I1OTFlNjhlODYzZjAxYTIyYjFhMDQ0YjcwOCIsInNraWxscy90cnVsaW9vLWt5Yi9TS0lMTC5tZCI6InNoYTI1Njo4YWIyNDliYjIyYjMyNWVlYTljODEyY2RlNDEyMjhlMjFmNWQzY2IwZTEwMmU1ODY2ZTlmZmQ5ODJlNDg2ZjJiIiwic2tpbGxzL3RydWxpb28tb25ib2FyZGluZy9TS0lMTC5tZCI6InNoYTI1NjplODE2NzQxOTkyMzBmNTAwYTNmMzI1Y2NhNGM3MDdmZWZkZDYwMzJlMTZmMmU1NjI2OWY3NTAzZGQ4MjI3MjdjIn0sImlzc3Vlcl9pZCI6Imt5YTp0cnVsaW9vOnBsdWdpbi1pc3N1ZXIiLCJpc3N1ZXJfdXJpIjoiaHR0cHM6Ly9pZGVudGl0eS50cnVsaW9vLmNvbSIsInRlbmFudCI6ImFjY3RfMDFremFrN2hlMGJqNGZoMG1qNWR0bmQ0czciLCJzdGF0ZW1lbnQiOiJJc3N1ZWQgYnkgS1lBIGlzc3VlciAna3lhOnRydWxpb286cGx1Z2luLWlzc3VlcicgYXQgdGhlIHJlcXVlc3Qgb2YgdGVuYW50ICdhY2N0XzAxa3phazdoZTBiajRmaDBtajVkdG5kNHM3JzsgdGhlIHN1YmplY3RfZGlnZXN0IHNlYWxzIHRoZSBhcnRpZmFjdCBjb250ZW50LiJ9.iLHSkAe7xTPDUmpmMbV4Ma-KeTfpqe85x60OJdBimPFZBEAVR4VczSv67x4Y8Pa9eb04RD_ACipM6cV92LsmDg"
+  "jws": "eyJhbGciOiJFZERTQSIsImtpZCI6InRydWxpb28tYXR0ZXN0YXRpb24tMSIsInR5cCI6Imt5YS1hcnRpZmFjdC1hdHRlc3RhdGlvbitqd3MifQ.eyJzcGVjIjoiY29tLnRydWxpb28ua3lhL2FydGlmYWN0LWF0dGVzdGF0aW9uLzEuMC4wIiwic3ViamVjdCI6InRydWxpb28tbWNwQDAuNy4xMSIsInN1YmplY3Rfa2luZCI6InBsdWdpbiIsInN1YmplY3RfZGlnZXN0Ijoic2hhMjU2OmI5NWU3MDZiNDkzM2EzOWZkMjVmMTUwOTY4M2ZkODIxNmM1NTY3MTFiMzlhZmQ0YTg0ZDM0NmVmMjM1MzBiYjgiLCJmaWxlcyI6eyIuYXBwLmpzb24uZXhhbXBsZSI6InNoYTI1NjpiYTcxOTdlMzE5MGJlNmYxNTI0Y2YzN2U3M2YwZDQ5ZmYzN2I0NTQ1YWE0OGY4ZWQzOWUwNzJhNGVmNTRlMDYzIiwiLmNsYXVkZS1wbHVnaW4vcGx1Z2luLmpzb24iOiJzaGEyNTY6ZTE2MGQxNjc3OTE2NjlmMTkyOWUxMjI3NGJiMjgwZTMzNzI4M2Q0NjA2ZWMxZDhkYTczZDZjZTg1YWNmZmQ4MyIsIi5jb2RleC1wbHVnaW4vcGx1Z2luLmpzb24iOiJzaGEyNTY6MWEzYzI4NTM2ODY1ZGRmMWE5YjM1NDUyMzAwZTA1MTc5MWE4NTI0YzQ1ZmQyM2Q0Yjg5YTA5OWQ1YmM4NzdkOSIsIi5tY3AuanNvbiI6InNoYTI1Njo0ZmFkZmNkNjkzMDI2M2RiOTQ3ZWVkODM4Njk4MWQxMWYwNTY0NDQzMWU1YjAxMWE2ZDM1ZjdmZDYxZTVmZjc2IiwiYWdlbnRzL2lkZW50aXR5LW9yY2hlc3RyYXRvci5tZCI6InNoYTI1NjoyYTU0YmUyMjg0OTY4YjFmNGU5MGVjOTA0ZmMyMDBjMzljZWU5OWJhZjkzNzRmMTMyYzg1MzEzZjhlN2U0YjkyIiwiYXNzZXRzL3RydWxpb28taWNvbi5wbmciOiJzaGEyNTY6ZmYwYTQ4NGE2NjE4MzQ2ODQ4NWFhNDczODE1Zjk0NDk4ZWM5NGQyOWFmNWU3NGUyNmQ1YzNiODZjMzYzYzk3NCIsImNvbW1hbmRzL2t5Yi1kdWUtZGlsaWdlbmNlLm1kIjoic2hhMjU2OjkwNGRjMzRlZmZiYmYzMmQ2Yzg4ZDI1NzdmNDQ2NTI0NzJkZmZkMDdkZTAxMzBhNmI1YTNhNTFhMGRiMzVkNWIiLCJtY3AuanNvbiI6InNoYTI1NjoyNTJjOWEyN2I2MmU3ZDRkNmMxODQ4ZGNjNDMwMmU2OTFmMzQ4NjhkY2FmM2VkYzQwNTQxNDU4ZTg1NWI4M2ZmIiwicGx1Z2luLmpzb24iOiJzaGEyNTY6YjkzMjg2NjMwNWU2ODIyODQzYTEwMTRhMTI0N2MyN2RiMjgwZjc1MzUxYmM1MGU1NTkwMjAzMTEzNzg5Mjk4MiIsInNraWxscy90cnVsaW9vLWt5Yi9TS0lMTC5tZCI6InNoYTI1Njo4YzE1YjllZDExY2FiMzBlOWIyNGY1NjllYTk0MzJkZjdiNzBlYmJmNmU2OWEzNGY4NjI0NjEwM2E0YTBjOWIyIiwic2tpbGxzL3RydWxpb28tb25ib2FyZGluZy9TS0lMTC5tZCI6InNoYTI1NjplNzhhZjNkZmU3YjY0NDkwZGFlMjFiZjllMzU0NjkwMzgxYjhlNTVlNzM3NmFlNTAxOWU4YjRjODk1OGZlY2UwIn0sImlzc3Vlcl9pZCI6Imt5YTp0cnVsaW9vOnBsdWdpbi1pc3N1ZXIiLCJpc3N1ZXJfdXJpIjoiaHR0cHM6Ly9pZGVudGl0eS50cnVsaW9vLmNvbSIsInRlbmFudCI6ImFjY3RfMDFremFrN2hlMGJqNGZoMG1qNWR0bmQ0czciLCJzdGF0ZW1lbnQiOiJJc3N1ZWQgYnkgS1lBIGlzc3VlciAna3lhOnRydWxpb286cGx1Z2luLWlzc3VlcicgYXQgdGhlIHJlcXVlc3Qgb2YgdGVuYW50ICdhY2N0XzAxa3phazdoZTBiajRmaDBtajVkdG5kNHM3JzsgdGhlIHN1YmplY3RfZGlnZXN0IHNlYWxzIHRoZSBhcnRpZmFjdCBjb250ZW50LiJ9.xgBaMbPO69CX4dqWzx5UC01JPyStjF20M8qGAZgeecK8KUM5ii-nhxg72qKhoNyvHhFeNt0eX8FM1W7rm6R8Dw"
 }

@@ -1,25 +1,22 @@
-# Trulioo - portable, KYA-signed Agent Plugin
+# Trulioo MCP plugin
 
 TL;DR: This plugin gives supported clients Trulioo MCP tools and packaged
-verification/agent-identity guidance. Install one client route, complete OAuth
+KYB guidance. Install one client route, complete OAuth
 and discover the actual session capabilities before use. It contains no service
 credentials; a plugin or valid signature does not grant account permissions or
 prove a verification decision.
 
-Business verification and agent identity for AI agents. This package connects
+Business verification for AI agents. This package connects
 Claude Code, ChatGPT, Codex, and Claude Desktop to Trulioo's hosted MCP server at
-`https://mcp.trulioo.com/mcp`. No token or client secret is stored in the package:
-each user authenticates to Trulioo when they connect, over OAuth 2.1 authorization
-code with PKCE. The documented session policy is 30 days extended by activity,
-up to 90 days; current account/client policy and the observed session still apply.
+`https://mcp.trulioo.com/mcp`. Each user authenticates to Trulioo when they connect,
+over OAuth 2.1 authorization code with PKCE.
 
 ## First successful connection
 
 You need a supported client, permission to add its connector/plugin and an
-authorized Trulioo account. Select one installation route below, sign in and
-call `trulioo_health`, then `trulioo_capabilities`. Good setup reports the actual
-mode and available tool families rather than an empty catalog or assumed Live
-access. Discovery is setup evidence, not a completed business verification.
+authorized Trulioo account. Select one installation route below and complete
+OAuth. A successful connection exposes the direct KYB workflow; it is not a
+completed business verification.
 
 For a source checkout, use Node 18 or newer from the directory containing
 `plugin.json` to inspect the portable verifier without fetching keys or contacting
@@ -68,7 +65,7 @@ client opens the Trulioo OAuth flow in a browser.
 Workspace administrators control installation policy, permitted actions and account
 access independently. Import the marketplace for packaged skills and workflows;
 a direct MCP connection supplies tools. ChatGPT imports with bundled MCP
-configuration are Desktop-only. Complete OAuth and check health before use.
+configuration are Desktop-only. Complete OAuth before use.
 
 ## Client support
 
@@ -87,42 +84,56 @@ agent too. See Claude's current [plugin platform support](https://claude.com/doc
 for installation and organization controls. App rendering remains a separate
 host capability and requires an actual rendered result; reading card HTML in
 Claude Code's CLI does not prove rendering. The Claude API MCP connector is a
-separate tools-only integration; it does not consume MCP resources or render
-MCP Apps UI.
+separate tools-only integration; it does not render MCP Apps UI.
 
 ## What you get
 
-**MCP server `trulioo`** - the Trulioo tool surface enabled for *your*
-connection. Call `trulioo_capabilities` and use what it lists: some families are off
-by default or ride an account entitlement, so a tool named in any document
-(including this one) is not a promise that your session has it. The server uses
-progressive discovery: `tools/list` holds a small resident set, and the rest are
-found with `trulioo_find_tools` and called through `trulioo_invoke_tool`.
+**MCP server `trulioo`** - a focused direct KYB workflow plus `ask_docs`, a
+read-only evidence tool for product questions. For a KYB, KYC, KYA, or general
+Trulioo knowledge question, call `ask_docs(question, product?)` before answering
+and report only its returned citations. It uses a bounded compiled documentation
+corpus, does not browse or use the web, never sends customer data, and cannot
+change verification or account state. A clarification or not-found response is
+not a reason to improvise an answer. `ask_docs` does not establish account or
+package entitlement; use the connected session's actual response when a
+transactional workflow needs authorization.
 
-Billed actions are confirmed by the agent, not the server: the skills tell the model
-to state what it will submit and get your agreement before a billed call.
-That instruction is not a server-enforced spending cap or an account grant.
-Inspect the advertised effects, confirm the intended subject/action and retain
-the service's actual authorization requirements. No single verification or
-screening signal is a final adverse decision.
+For business work, start with `kyb_verify` for a clear business and country. Use
+`kyb_search` only to make a requested or necessary selection, then verify the
+returned selection. Keep the returned transaction ID: `transaction_get` gives
+its compact lifecycle state, and the three transaction-bound specialty readers
+return persisted UBO Discovery, Web Insights, or Business Risk snapshots. Those
+reads do not start, retry, poll, bill, or otherwise change work.
 
-**Skills** - each one encodes the field structures, quirks, and result
-interpretation for its domain, so an agent does not have to rediscover them:
+`package_id` is an optional exact Verify-package override. Without it, the server
+resolves an eligible package; if a choice is required, ask the customer rather
+than guessing. Package and country control UBO Discovery, Web Insights, and
+Business Risk during the original verification. Do not send enrichment flags or
+attempt to start enrichment separately.
+
+The skills tell the agent to explain the intended subject and checks and obtain
+the required review and consent before a consequential call. The server also
+enforces its current authorization and trusted-review requirements. Inspect the
+result and retain the service's actual authorization requirements. No single
+verification or screening signal is a final adverse decision.
+
+**Skills** - each one encodes the cited product-question path and direct-first
+KYB workflow for its domain:
 
 | Skill | Covers |
 |---|---|
-| `trulioo-onboarding` | Read the session's contract before the first call: health, capabilities, packages, country context |
-| `trulioo-kyb` | Business search, verification, beneficial ownership, reporting, monitoring |
+| `trulioo-onboarding` | Connect and prepare a direct KYB verification; answer cited product questions safely |
+| `trulioo-kyb` | Cited product questions, business search, verification, transaction lifecycle, and persisted specialty snapshots |
 
 **Slash command** - `/trulioo-mcp:kyb-due-diligence`, the guided business
 due-diligence sequence end to end.
 
-**Agent `identity-orchestrator`** - picks the tools the session actually advertises
-and chains them, without turning any single signal into a decision.
+**Agent `identity-orchestrator`** - answers product questions from cited
+documentation and chains the direct-first workflow without turning any single
+signal into a decision.
 
-The standard Trulioo MCP package installs onboarding and KYB skills. KYA tools remain
-available when the connected session advertises them; use that session's schemas
-and authorization requirements.
+The standard package installs onboarding and business verification skills.
+Execution stays within your requested workflow.
 
 ## One portable bundle (Agent Plugins 1.0.0)
 
@@ -178,7 +189,7 @@ client and failing operation without token, credential or regulated subject
 data. Reconnecting and observing health alone does not qualify the affected
 populated workflow.
 
-Report issues to [mcp@trulioo.com](mailto:mcp@trulioo.com).
+Contact [support@trulioo.com](mailto:support@trulioo.com).
 
 ## License
 

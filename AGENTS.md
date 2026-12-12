@@ -15,7 +15,7 @@ So: **do not open a pull request that changes `trulioo-mcp/`,
 `CONTRIBUTING.md`, `SECURITY.md`, `server.json`, the issue and pull-request
 templates, the marketplace catalogs, or this file.** If you were asked to fix
 something in them, the correct output is an issue describing the defect, or a
-message to <mcp@trulioo.com>. Say that plainly rather than making the edit anyway.
+message to <support@trulioo.com>. Say that plainly rather than making the edit anyway.
 
 `CHANGELOG.md` and `.github/workflows/` are the exceptions: they are owned here and
 a pull request against them is welcome.
@@ -31,7 +31,6 @@ a pull request against them is welcome.
 | `trulioo-mcp/commands/*.md` | Slash commands. Each one wraps a workflow prompt the server actually serves. |
 | `trulioo-mcp/agents/*.md` | Subagent definitions, read before the first tool call. |
 | `trulioo-mcp/com.trulioo.kya/attestation.json` | The signature over all of the above. |
-| `trulioo-mcp/tests/` | `node --test` suite asserting properties of the shipped bytes. |
 | `attest-plugin.mjs` | The portable verifier. Node stdlib only, no dependencies. |
 | `check-chatgpt-app-binding.mjs` | Validates a workspace-local ChatGPT connection binding. |
 | `server.json` | MCP Registry manifest for the hosted server. |
@@ -48,15 +47,9 @@ half that checks provenance; without it the run stops and says so, because an
 attestation checked against a key carried in its own file proves nothing about who
 published it.
 
-```sh
-node --test
-```
-
-No path argument: Node discovers `trulioo-mcp/tests/*.test.mjs` from the repository
-root on its own, and a directory argument (`node --test trulioo-mcp/tests/`) is
-rejected by Node 26. The suite asserts properties of the shipped bytes - which skills
-install, that every documented command resolves, that the attestation seals exactly
-the instruction surface on disk.
+Source-owned CI validates the packaged instructions and distribution before
+publication. Test suites and evaluation fixtures are kept out of the installable
+plugin. Use the verifier above to check the released bytes and issuer.
 
 ## If you are using this plugin rather than reading it
 
@@ -73,7 +66,7 @@ Three rules that prevent most wrong answers:
 3. **No single signal is a decision.** A verification status, an AML potential hit,
    a mandate that fails validation - report the evidence and route it to human
    review. Never turn one into a final adverse outcome, and never present an
-   unsourced ownership graph (`ubo_evidence: false`) as a register filing.
+   unsourced ownership graph as a register filing.
 
 The bundled skills carry the rest: field structures per country, the response
 quirks that produce confidently wrong answers, and how to read each result.
