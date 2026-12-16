@@ -1,35 +1,17 @@
 # Trulioo MCP plugin
 
-TL;DR: This plugin gives supported clients Trulioo MCP tools and packaged
-KYB guidance. Install one client route, complete OAuth
-and discover the actual session capabilities before use. It contains no service
-credentials; a plugin or valid signature does not grant account permissions or
-prove a verification decision.
+Use Trulioo tools for business verification and cited product guidance. The
+package contains two skills and client configuration, not service credentials
+or a local backend. The [GitHub distribution](https://github.com/Trulioo/trulioo-mcp)
+is separate from Trulioo's hosted marketplace catalog and the MCP service.
 
-Business verification for AI agents. This package connects
-Claude Code, ChatGPT, Codex, and Claude Desktop to Trulioo's hosted MCP server at
-`https://mcp.trulioo.com/mcp`. Each user authenticates to Trulioo when they connect,
-over OAuth 2.1 authorization code with PKCE.
+Choose one install route. For `https://mcp.trulioo.com/mcp`, connect with
+Trulioo's browser OAuth flow (authorization code + PKCE). Installation, account
+access and authorization for a particular verification are separate.
 
-## First successful connection
 
-You need a supported client, permission to add its connector/plugin and an
-authorized Trulioo account. Select one installation route below and complete
-OAuth. A successful connection exposes the direct KYB workflow; it is not a
-completed business verification.
-
-For a source checkout, use Node 18 or newer from the directory containing
-`plugin.json` to inspect the portable verifier without fetching keys or contacting
-the MCP service:
-
-```sh
-node --check ../attest-plugin.mjs
-```
-
-It exits zero with no output on valid syntax. This package has no local backend
-server or npm install step. The issuer-resolving verification below is a separate
-network read, not performed by the syntax check. Connecting to hosted MCP and
-performing consequential/billed actions need their own account authority.
+This package has no local backend or npm install step. Connecting to hosted MCP
+and performing consequential or billed actions require separate authorization.
 
 ## Install
 
@@ -40,70 +22,118 @@ performing consequential/billed actions need their own account authority.
 /plugin install trulioo-mcp@trulioo
 ```
 
-### Claude Desktop
+Use `/mcp` to connect. For a version-pinned install or noninteractive shell
+commands, follow the [GitHub installation guide](https://github.com/Trulioo/trulioo-mcp#install).
 
-- **Chat, direct connector**: add `https://mcp.trulioo.com/mcp` as a custom
-  connector, then press **Connect**; the Trulioo OAuth flow opens in a browser.
-  On Team and Enterprise plans an organization Owner adds the connector first.
-  This direct URL route supplies MCP tools, not the packaged plugin components.
-- **Chat, plugin**: where the organization offers this plugin in **Customize >
-  Plugins**, install it and connect its fixed remote server from the plugin's
-  **Connectors** tab. Chat loads the packaged skills and treats commands as
-  skills; it ignores the packaged agent. Installation alone does not connect
-  the server or grant access to an account.
-- **Cowork**: install this plugin from the marketplace, as in Claude Code; Cowork
-  loads the skills, command and agent too.
+### Claude Cowork and Claude chat
 
-Use one route per Desktop app. Installing the plugin and also adding a separate URL
-connector gives two OAuth grants and duplicate tools.
+- **Cowork, plugin**: install Trulioo where offered in your Claude plugin
+  library. Connect the server under **Connectors**. Cowork loads the skills,
+  command and agent; do not use Claude Code install commands in Cowork.
+- **Chat, plugin**: if your organization offers Trulioo in **Customize > Plugins**,
+  install it and connect the bundled server from **Connectors**. Expect skills
+  and commands-as-skills; do not rely on the packaged agent in chat.
+- **Chat, tools only**: add `https://mcp.trulioo.com/mcp` as a custom connector,
+  then press **Connect**. On Team and Enterprise, an organization Owner adds the
+  connector first. This does not install skills, a command, or an agent.
 
-### ChatGPT and Codex
+Use one route per app to avoid duplicate tools and OAuth grants.
 
-Add `https://mcp.trulioo.com/mcp` as a remote MCP connector and connect it; the
-client opens the Trulioo OAuth flow in a browser.
+### OpenAI Codex
 
-Workspace administrators control installation policy, permitted actions and account
-access independently. Import the marketplace for packaged skills and workflows;
-a direct MCP connection supplies tools. ChatGPT imports with bundled MCP
-configuration are Desktop-only. Complete OAuth before use.
+Use the [version-pinned marketplace command](https://github.com/Trulioo/trulioo-mcp#install),
+then select **Trulioo**, install and enable it in Codex's plugin browser, and
+connect the server. Marketplace registration is not installation. Expect the
+portable skills, not the Claude command or agent. Use a direct URL connection
+instead if you only need tools.
 
-## Client support
+### ChatGPT
+
+For tools only, enable a workspace-approved custom MCP connection to
+`https://mcp.trulioo.com/mcp` and complete OAuth. For skills, use an approved
+[marketplace import](https://learn.chatgpt.com/docs/enterprise/plugin-management)
+and plan to use Desktop. Imports with bundled MCP configuration can be marked
+**Desktop only**. A separate workspace package can pair skills with an existing
+registered app where supported. Verify the import, connection and active skills
+in that workspace. None of these routes implies a public listing.
+
+## Client support by route
+
+These are the intended components. Check what your workspace permits and your
+client actually loads. The package does not prove OAuth or rendering.
 
 | Client | MCP tools | Packaged skills, command, agent | MCP Apps UI |
 |---|---|---|---|
 | Claude Code | Yes | Yes | Not claimed by this projection |
 | Claude Desktop (Cowork) | Yes | Yes | Not claimed |
-| Claude chat (web/Desktop, plugin route) | Yes, after connecting the remote server | Skills and commands-as-skills; agent ignored | Verify session and actual rendering |
+| Claude chat (web/Desktop, plugin route) | Yes, after connection | Skills and commands-as-skills; no agent dependency | Verify actual rendering |
 | Claude Desktop (chat, URL connector) | Yes | No | Verify session and client support |
-| ChatGPT | Yes | Skills through the appropriate plugin route; Claude assets require host validation | Verify session and actual rendering |
+| Codex, marketplace plugin | Yes, after connection | Skills; no Claude command or agent | Not claimed |
+| ChatGPT, custom MCP connection | Tools only | No | Verify actual rendering |
+| ChatGPT, approved package import | Via the bundled or registered connection | Skills; no Claude command or agent promised | Verify actual rendering |
 | Claude API MCP connector | Tools only | No | No |
 
-Desktop chat's direct URL route loads only MCP tools. A chat plugin install also
-loads skills and commands-as-skills; Cowork and Claude Code load the packaged
-agent too. See Claude's current [plugin platform support](https://claude.com/docs/plugins/platform-support)
-for installation and organization controls. App rendering remains a separate
-host capability and requires an actual rendered result; reading card HTML in
-Claude Code's CLI does not prove rendering. The Claude API MCP connector is a
-separate tools-only integration; it does not render MCP Apps UI.
+See [Claude's plugin platform support](https://claude.com/docs/plugins/platform-support)
+for organization controls. Advertised resources or raw card HTML do not prove
+that your client renders an MCP App.
+
+## Data sent to Trulioo
+
+Browser OAuth uses your Trulioo account and grants the client tokens for the
+approved access. Sign in through the browser flow; never paste passwords, API
+keys, authorization codes, or tokens into prompts.
+
+Documentation lookup sends your question; keep it free of customer data.
+Business workflows send only the details required for the requested checks, such
+as business name, jurisdiction, registration number or address, and any required
+consent. Follow-up lookups use transaction IDs. Depending on the authorized
+checks, results may include ownership, business risk, or other verification data.
+The bundle does not store workflow data locally; Trulioo's hosted service handles
+service data as described in the [Services Privacy Policy](https://www.trulioo.com/services-privacy-policy).
+Your client may retain conversations under its own policies.
+
+## First run: no writes, no customer data
+
+These checks do not require a skill, slash command or agent. Start a fresh
+conversation after connecting. Ask the assistant to report the Trulioo tools
+visible in the actual session catalog. If `trulioo_health` is available, call
+it once and report the observed `auth_status` and `mode`. Say when either is
+unavailable; do not infer auth, mode, or entitlement from the URL or tool list.
+Do not search or verify a business to test a connection.
+
+In a separate prompt, ask: “Use `ask_docs` to answer: How does KYB verify a
+business? Use only citations returned by the tool.” Send no customer data in the
+question. If the tool is unavailable, asks for clarification, or finds no answer,
+report that result, not a guess. The bounded documentation lookup does not
+change verification or account state and is not authorization. Do not label
+its answer with a session mode or infer what the account can use from it.
+
+## Separate exercise: synthetic Verify and consent
+
+Use an approved synthetic fixture and a health response showing
+`auth_status: "ok"` and `mode: "sandbox"`. Stop if either is missing or different.
+Ask for the proposed subject and checks without submitting. Then explicitly
+approve one synthetic verification and provide any required datasource consent.
+Use the visible schema. A normal prompt or `/trulioo-mcp:kyb-due-diligence` on a
+client that loads it can start the workflow; neither supplies authorization or
+consent on its own. Report the returned status, `test_mode` and provenance where
+present. If the outcome is unknown, retain its reference and do not resubmit.
 
 ## What you get
 
-**MCP server `trulioo`** - a focused direct KYB workflow plus `ask_docs`, a
-read-only evidence tool for product questions. For a KYB, KYC, KYA, or general
-Trulioo knowledge question, call `ask_docs(question, product?)` before answering
-and report only its returned citations. It uses a bounded compiled documentation
-corpus, does not browse or use the web, never sends customer data, and cannot
-change verification or account state. A clarification or not-found response is
-not a reason to improvise an answer. `ask_docs` does not establish account or
-package entitlement; use the connected session's actual response when a
-transactional workflow needs authorization.
+**MCP server `trulioo`** — the actual session catalog determines which direct
+KYB tools and documentation lookup you can call. For a clear business and country,
+use `kyb_verify` only after authorization and any required consent. Use
+`kyb_search` for a requested search or when you need candidate selection. A
+search-only request ends with the candidates and limitations. Verify a selected
+candidate only when the user selects it and authorizes the reviewed checks.
 
-For business work, start with `kyb_verify` for a clear business and country. Use
-`kyb_search` only to make a requested or necessary selection, then verify the
-returned selection. Keep the returned transaction ID: `transaction_get` gives
-its compact lifecycle state, and the three transaction-bound specialty readers
-return persisted UBO Discovery, Web Insights, or Business Risk snapshots. Those
-reads do not start, retry, poll, bill, or otherwise change work.
+Keep the transaction ID if returned. `transaction_get` reads its lifecycle;
+consult the returned continuation instructions if it is pending. The three
+transaction-bound specialty readers return retained UBO Discovery, Web Insights,
+or Business Risk evidence without submitting new verification work. If Verify
+returns an unknown outcome without a transaction ID, retain the operation
+reference for support rather than retrying.
 
 `package_id` is an optional exact Verify-package override. Without it, the server
 resolves an eligible package; if a choice is required, ask the customer rather
@@ -117,23 +147,20 @@ enforces its current authorization and trusted-review requirements. Inspect the
 result and retain the service's actual authorization requirements. No single
 verification or screening signal is a final adverse decision.
 
-**Skills** - each one encodes the cited product-question path and direct-first
-KYB workflow for its domain:
+**Skills** — two packaged guides:
 
 | Skill | Covers |
 |---|---|
-| `trulioo-onboarding` | Connect and prepare a direct KYB verification; answer cited product questions safely |
-| `trulioo-kyb` | Cited product questions, business search, verification, transaction lifecycle, and persisted specialty snapshots |
+| `trulioo-onboarding` | Check the connection and answer general product questions from cited documentation |
+| `trulioo-kyb` | Business search, authorization and consent, verification, recovery, and source-attributed results |
 
 **Slash command** - `/trulioo-mcp:kyb-due-diligence`, the guided business
 due-diligence sequence end to end.
 
 **Agent `identity-orchestrator`** - answers product questions from cited
 documentation and chains the direct-first workflow without turning any single
-signal into a decision.
-
-The standard package installs onboarding and business verification skills.
-Execution stays within your requested workflow.
+signal into a decision. Neither the command nor the agent is required for the
+portable skills or the tools-only route.
 
 ## One portable bundle (Agent Plugins 1.0.0)
 
@@ -152,42 +179,27 @@ content digest of the manifest, skills, command, and agent. The released bundle 
 signed by the Trulioo KYA issuer - the same authority that signs agent identities -
 so its key id resolves in the issuer's published JWKS.
 
-The distributed `attest-plugin.mjs` sits one level above this package directory.
-From the directory containing `plugin.json`, run:
+The standalone verifier is not included in this plugin folder. Follow the
+[GitHub verification guide](https://github.com/Trulioo/trulioo-mcp#verify-who-published-this)
+for the matching tagged release and standalone verifier. Issuer verification
+checks both the sealed files and the signing key against Trulioo's published JWKS.
+An offline check against an embedded key does not establish publisher provenance.
 
-```sh
-node ../attest-plugin.mjs --verify --resolve
-```
-
-It needs Node 18 or newer and no install step. Two things have to hold for it to
-print `attestation VALID`, and it fails closed on either: the sealed bytes on disk match what
-was signed, and the signing key resolves in Trulioo's published JWKS.
-
-`--resolve` is what checks the second one, over the network. Leave it off and a
-released plugin stops with a message telling you to add it - deliberately, because
-an attestation verified against a key carried inside its own file proves integrity
-and nothing at all about provenance.
-
-See `com.trulioo.kya/README.md` for the wire format.
-The signed file set is declared by the attestation/verifier; this human README
-is not itself a signed claim. Syntax checking or a locally decoded integrity
-view does not verify the issuer key, current hosted service, account authority
-or quality of a returned business result.
+See `com.trulioo.kya/README.md` for the wire format and sealed file set. This
+listing README is not signed. Verifying the package does not verify the hosted
+service, account authority, or quality of a returned business result.
 
 ## This directory is generated
 
-In the published mirror, this directory is release output: changes belong in
-the maintained MCP server sources, not a hand-edited distribution. This source
-guide is maintained there; client-manifest projections and hosted copies remain
-generated by their original owner. Changes to sealed manifest/skill/command/agent
-bytes require the owner checks and a genuine newly issued attestation, never a
-local rewrite of the signature or hosted copy to make verification pass.
+In the published GitHub repository, this directory is release output. Request
+changes through Trulioo support instead of editing the distribution. Changes to
+sealed files require a new issuer signature. GitHub publication does not update
+or qualify the hosted catalog or the MCP service.
 
-If connection fails, verify client/workspace installation policy and OAuth first;
-an absent family may be disabled or not entitled. Report the observed mode,
-client and failing operation without token, credential or regulated subject
-data. Reconnecting and observing health alone does not qualify the affected
-populated workflow.
+If the connection fails, check client/workspace policy and OAuth. Report the
+client, failing operation and observed mode, if available. Never share tokens,
+credentials or customer data. Reconnecting and observing health does not prove
+that a business workflow is available.
 
 Contact [support@trulioo.com](mailto:support@trulioo.com).
 

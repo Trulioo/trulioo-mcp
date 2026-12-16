@@ -1,30 +1,11 @@
 ---
 name: trulioo-onboarding
-description: "Check a Trulioo connection, get grounded product guidance, and begin the direct-first KYB transaction workflow."
+description: "Check a Trulioo MCP connection or answer general product questions from cited documentation, without starting verification."
 ---
 
 # trulioo-onboarding
 
-Use this focused journey for Trulioo product questions and direct KYB work.
+- **Connection or setup:** call `trulioo_health` once when a connection check is needed. Report the observed connection status and, when relevant, the mode explicitly reported for this session; if not reported, leave it unknown. Use the connected host's advertised tool list and schemas. Health is not evidence of account entitlement, package eligibility, or a successful verification. If the connection or tool is unavailable, report that and suggest reconnecting or checking access rather than starting work.
+- **General product question:** call `ask_docs` with a generic question; omit customer data, credentials, and transaction references. Answer only from its returned citations. If the evidence is insufficient, clarify or say what wasn't found. Documentation is not authorization and does not change verification or account state. Do not call health just to label a documentation answer or add an unsolicited Sandbox or Live claim.
 
-## Connection check
-
-Call `trulioo_health` to confirm that the connected Trulioo MCP session is usable. It is allowed during onboarding and does not replace the KYB workflow.
-
-## Product questions
-
-For product guidance, call `ask_docs` and answer only from its returned citations. It is documentation, not authorization, and does not change verification or account state.
-
-## KYB verification
-
-For a clear business identity and country, call `kyb_verify` directly with root `country_code`, root `business_name`, and applicable business fields. `package_id` is optional: omit it for server selection or supply it only as an exact customer-selected override. The server package and country remain the authority for verification and associated billable capability execution.
-
-Before verification, satisfy the configured datasource consent obligations and obtain the user's authorization for the reviewed Verify request.
-
-Use `kyb_search` only when the customer requests a selection or direct identity is insufficient. Submit its sealed `search_selection` object—`search_id`, `pick`, and `entity_key`—to `kyb_verify`; do not combine it with direct identity roots. Search is not verification.
-
-Retain the returned `transaction_id`. Call `transaction_get` to read the retained transaction state.
-
-## Transaction-bound readers
-
-The original `kyb_verify` determines whether UBO Discovery, Web Insights, and Business Risk are authorized from the selected package and country. `kyb_ubo_discovery_get`, `kyb_web_insights_get`, and `kyb_business_risk_get` read retained transaction-bound snapshots only. These readers do not start, retry, poll, bill, or change work. Ownership returned by `kyb_ubo_discovery_get` is supplier-asserted evidence: it carries no source document, retrieval date, or content hash, so never present it as a company-register filing.
+Setup and product guidance are read-only. For business search, verification, or an existing KYB transaction, use `trulioo-kyb`; if it is unavailable, say so and do not improvise a write.

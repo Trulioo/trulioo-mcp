@@ -5,10 +5,11 @@ anything.
 
 ## This repository is generated
 
-`trulioo-mcp/` and the files beside it are **published output**, not sources. They
-are produced from Trulioo's MCP server repository by CI and pushed here on each
-release. An edit you make to them is reverted by the next publish, and in the
-meantime it breaks the cryptographic attestation over the payload.
+`trulioo-mcp/` and the files beside it are **published output**, not sources.
+Propose changes to the maintained package source through Trulioo support. Do not
+hand-edit a release: changes to sealed files require a new issuer signature.
+This GitHub distribution is separate from the hosted marketplace catalog and
+MCP service. A GitHub release does not establish either hosted version or behavior.
 
 So: **do not open a pull request that changes `trulioo-mcp/`,
 `attest-plugin.mjs`, `check-chatgpt-app-binding.mjs`, `README.md`,
@@ -28,9 +29,9 @@ a pull request against them is welcome.
 | `trulioo-mcp/mcp.json` | The MCP server definition: streamable-http to `https://mcp.trulioo.com/mcp`, OAuth 2.1. |
 | `trulioo-mcp/.claude-plugin/`, `.codex-plugin/`, `.mcp.json`, `.app.json`, `.app.json.example` | Generated per-client projections. The committed `.app.json` is intentionally empty; a workspace-local copy may bind a ChatGPT app ID. Never commit that realized ID. |
 | `trulioo-mcp/skills/*/SKILL.md` | Injected into the client as context. These are the domain knowledge. |
-| `trulioo-mcp/commands/*.md` | Slash commands. Each one wraps a workflow prompt the server actually serves. |
-| `trulioo-mcp/agents/*.md` | Subagent definitions, read before the first tool call. |
-| `trulioo-mcp/com.trulioo.kya/attestation.json` | The signature over all of the above. |
+| `trulioo-mcp/commands/*.md` | Client-side workflow entry points; not MCP tools. |
+| `trulioo-mcp/agents/*.md` | Optional subagent definitions for clients that load them. |
+| `trulioo-mcp/com.trulioo.kya/attestation.json` | The signature and its sealed file roster. |
 | `attest-plugin.mjs` | The portable verifier. Node stdlib only, no dependencies. |
 | `check-chatgpt-app-binding.mjs` | Validates a workspace-local ChatGPT connection binding. |
 | `server.json` | MCP Registry manifest for the hosted server. |
@@ -53,20 +54,23 @@ plugin. Use the verifier above to check the released bytes and issuer.
 
 ## If you are using this plugin rather than reading it
 
-Three rules that prevent most wrong answers:
+1. **Use the actual session catalog.** Inspect the tools and schemas the client
+   exposes. On a no-write first run, call `trulioo_health` once if available and
+   report only observed authentication status and mode. Neither the endpoint nor
+   the tool list establishes auth, mode, or entitlement. Report unavailable tools
+   rather than guessing.
+2. **Keep documentation separate.** Use `ask_docs` if advertised for a generic
+   question such as “How does KYB verify a business?” Send no customer data. Use
+   only returned citations; clarify or report no answer when appropriate. Do
+   not attach an inferred auth status or session mode to documentation or run a
+   verification to check the connection.
+3. **Get authorization before submitting.** For a separate synthetic exercise,
+   confirm sandbox mode and use only approved synthetic inputs. Explain the
+   subject and checks, then obtain explicit user authorization and any required
+   datasource consent. Neither a search nor a package installation grants either.
+4. **No single signal is a decision.** Report the evidence and its limitations.
+   Route potential screening hits to human review; do not turn a signal into a
+   final adverse outcome or present supplier-reported ownership as a registry filing.
 
-1. **Ask what the session has.** Call `trulioo_capabilities` and use what it
-   lists. Tools named in any document here - including this one - are not a
-   promise that your session has them. Some families are off by default; others
-   ride an account entitlement.
-2. **Read the mode; never assume it.** `trulioo_health` reports `sandbox`, `test`,
-   or `live`, and every tool result carries a `test_mode` marker. The mode is bound
-   to the credential you authenticated with, not to the URL. A `live` session
-   verifies real subjects against real data.
-3. **No single signal is a decision.** A verification status, an AML potential hit,
-   a mandate that fails validation - report the evidence and route it to human
-   review. Never turn one into a final adverse outcome, and never present an
-   unsourced ownership graph as a register filing.
-
-The bundled skills carry the rest: field structures per country, the response
-quirks that produce confidently wrong answers, and how to read each result.
+See [the README](README.md) for each client's tools-only and package routes. The
+first run does not depend on a bundled skill, command, agent, or rendered card.
